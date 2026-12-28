@@ -1,0 +1,17 @@
+{
+  "example": true,
+  "engine": "Godot",
+  "modes": [
+    "solo",
+    "local co-op"
+  ],
+  "pillars": [
+    "exploration",
+    "automation"
+  ],
+  "constraints": [
+    "No mandatory second player"
+  ],
+  "target_fps": 60,
+  "goal": "Deliver ore without losing cargo"
+}
