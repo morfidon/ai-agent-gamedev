@@ -2,7 +2,7 @@
 
 A train reaches a full warehouse carrying three crates. One slot opens. Where do the other two crates go?
 
-Use these **31 read-only review prompts** with a coding assistant to investigate questions like this in your own game. Each prompt gives the assistant a specific player goal, a method, a verification scenario and a rule for deciding what the evidence supports.
+Use these **43 read-only review prompts** with a coding assistant to investigate questions like this in your own game. Each prompt gives the assistant a specific player goal, a method, a verification scenario and a rule for deciding what the evidence supports.
 
 ## Start here
 
@@ -18,9 +18,20 @@ For a focused review, open any prompt below and provide the [review protocol](PR
 | Work through older commits across sessions | [Resume an audit](workflows/persistent.md) |
 | Supply project constraints | [Example profile](templates/profile.json) |
 | Inspect scenes, signals and controls | [Godot notes](engines/godot.md) |
+| Find pre-2022 solutions for this game | [Historical research](workflows/research.md) |
+| Reduce frame spikes while preserving behavior | [Optimization experiments](workflows/optimization.md) |
+| Trade RAM or VRAM for less rebuilding | [Terrain case study](examples/terrain.md) |
 | Report a reproducible problem | [Finding template](templates/finding.md) |
 
 These are Markdown instructions. Your assistant supplies file access and any authorized testing tools. Resuming requires a saved checkpoint and a new invocation. Nothing runs in the background.
+
+## Try a specialist workflow
+
+> Follow workflows/research.md. Find pre-2022 developer accounts of teaching resource flow without text. Compare them with the first broken production line in this game. Cite the relevant screen and source section.
+
+> Follow workflows/optimization.md. Find three ways to remove work from the busiest simulation tick without changing outcomes, update order or visual fidelity. Try to disprove each one.
+
+> Review the out-and-back travel route. Compare retaining prepared data in RAM with retaining render resources in VRAM. Keep the existing implementation as a control. Report unknown budgets instead of guessing them.
 
 ## Review catalog
 
@@ -84,6 +95,27 @@ These are Markdown instructions. Your assistant supplies file access and any aut
 
 - [Save and Load Integrity](agents/12-release-qa/save-and-load-integrity.md) — Does loading preserve the next valid action?
 - [Localization Layout](agents/12-release-qa/localization-layout.md) — Can every supported player read and activate the intended action?
+
+### Historical research
+
+- [Historical Source Scout](agents/13-historical-research/historical-source-scout.md) — Who solved this problem before the cutoff?
+- [Shipped Game Case Study](agents/13-historical-research/shipped-game-case-study.md) — How did another game handle a comparable constraint?
+- [Technique Transfer](agents/13-historical-research/technique-transfer.md) — Which part of an older solution fits this exact game?
+
+### Behavior-preserving optimization
+
+- [Alternative Algorithms](agents/14-behavior-preserving-optimization/alternative-algorithms.md) — Can a different representation eliminate work without changing results?
+- [Repeated Work](agents/14-behavior-preserving-optimization/repeated-work.md) — Which repeated computation can safely reuse a prior result?
+- [Data Layout](agents/14-behavior-preserving-optimization/data-layout.md) — Can the same update touch less unrelated data?
+- [Work Scheduling](agents/14-behavior-preserving-optimization/work-scheduling.md) — Which independent work can move off a critical frame?
+- [Behavior Equivalence](agents/14-behavior-preserving-optimization/behavior-equivalence.md) — What observable difference would disqualify a faster variant?
+
+### Memory and residency
+
+- [RAM Reuse](agents/15-memory-and-residency/ram-reuse.md) — Would storing more CPU-side data avoid expensive reconstruction?
+- [VRAM Residency](agents/15-memory-and-residency/vram-residency.md) — Can retaining GPU resources avoid upload stalls?
+- [Transfer Cost](agents/15-memory-and-residency/transfer-cost.md) — Would moving computation or data across CPU and GPU actually help?
+- [Memory Budget Sweep](agents/15-memory-and-residency/memory-budget-sweep.md) — How much extra memory buys a useful reduction in frame spikes?
 
 ### Spare tokens
 
