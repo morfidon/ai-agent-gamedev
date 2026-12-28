@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="246" viewBox="0 0 1200 246" role="img" aria-labelledby="title desc">
+  <title id="title">AI Agent GameDev</title>
+  <desc id="desc">Read-only game reviews. A controller connects to three review paths for gameplay, performance and code.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".3"><stop stop-color="#10142a"/><stop offset="1" stop-color="#22204c"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#9292d6" opacity=".22"/></pattern>
+    <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".76" stop-color="white"/></linearGradient>
+    <mask id="right"><rect width="1200" height="246" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1200" height="246" rx="22" fill="url(#sky)"/>
+  <rect width="1200" height="246" fill="url(#grid)" mask="url(#right)"/>
+  <g font-family="monospace" font-size="18" font-weight="bold" letter-spacing="3" fill="#62efd1">
+    <path d="M54 46h8v8h8v8h-8v8h-8v-8h-8v-8h8z"/>
+    <text x="86" y="65">READ-ONLY REVIEW TOOLKIT</text>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="42" y="151" font-size="76" font-weight="bold" letter-spacing="-4" fill="#fafaff">AI Agent <tspan fill="#68f1ce">GameDev</tspan></text>
+    <text x="48" y="201" font-size="26" fill="#d0d4f4">Trace a player action from input to outcome.</text>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linejoin="round">
+    <path stroke="#63eacf" d="M924 96h48l43-43h68"/>
+    <path stroke="#ab95ff" d="M924 123h159"/>
+    <path stroke="#ffc36d" d="M924 150h48l43 43h68"/>
+  </g>
+  <g transform="translate(735 54) scale(6)">
+    <path fill="#0b0d20" d="M5 0h8v2h9V0h8v2h2v3h1v5h1v5h1v8h-2v2h-6v-2h-2v-2h-2v-2H12v2h-2v2H8v2H2v-2H0v-8h1v-5h1V5h1V2h2z"/>
+    <path fill="#7465ce" d="M5 1h8v2h9V1h8v2h1v3h1v4h1v5h1v7h-2v2h-4v-2h-2v-2h-2v-2H11v2H9v2H7v2H3v-2H1v-7h1v-5h1V6h1V3h1z"/>
+    <path fill="#cfcbff" d="M5 2h7v2h11V2h7v2h1v5h1v5h1v6h-2v1h-3v-2h-2v-2h-2v-2H11v2H9v2H7v2H4v-1H2v-6h1V9h1V4h1z"/>
+    <path fill="#f3f5ff" d="M5 2h7v1H5zM23 2h7v1h-7zM12 4h11v1H12z"/>
+    <path fill="#242248" d="M8 6h3v3h3v3h-3v3H8v-3H5V9h3zM15 12h2v1h-2zM18 12h2v1h-2z"/>
+    <path fill="#55468c" d="M23 10h3v4h-3zM27 7h3v4h-3z"/>
+    <path fill="#19cab1" d="M23 10h3v3h-3z"/><path fill="#ff956e" d="M27 7h3v3h-3z"/>
+  </g>
+  <g fill="#191a39" stroke-width="3">
+    <rect x="1074" y="26" width="58" height="54" rx="13" stroke="#63eacf"/>
+    <rect x="1074" y="96" width="58" height="54" rx="13" stroke="#ab95ff"/>
+    <rect x="1074" y="166" width="58" height="54" rx="13" stroke="#ffc36d"/>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke="#63eacf" d="M1090 53l9 9 17-19"/>
+    <path stroke="#ab95ff" d="M1085 124h9l5-13 7 24 6-14h8"/>
+    <path stroke="#ffc36d" d="M1095 185l-8 8 8 8m16-16 8 8-8 8m-5-19-6 22"/>
+  </g>
+</svg>
