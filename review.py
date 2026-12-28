@@ -19,6 +19,28 @@ def read(path):
     return file.read_text(encoding="utf-8").strip()
 
 
+def agent_index():
+    index = {}
+    for folder in ("agents", "spare-tokens"):
+        for file in sorted((ROOT / folder).rglob("*.md")):
+            if file.name == "README.md":
+                continue
+            if file.stem in index:
+                raise ValueError(f"Duplicate agent ID: {file.stem}")
+            index[file.stem] = file.relative_to(ROOT).as_posix()
+    return index
+
+
+def single_agent(key):
+    path = agent_index()[key]
+    return "\n\n---\n\n".join([
+        f"Use only the specialist in {path}. Apply shared rules as needed. "
+        "Do not start a workflow or delegate to other specialists.",
+        read("PROTOCOL.md"), read("guides/evidence.md"),
+        f"Source file: {path}\n\n{read(path)}",
+    ])
+
+
 def compose(route, persona=None):
     spec = ROUTES[route]
     steps = list(spec["steps"])
@@ -41,6 +63,10 @@ def compose(route, persona=None):
 
 def check():
     catalog = read("CATALOG.md")
+    readme = read("README.md")
+    for key, path in agent_index().items():
+        if readme.count(f"]({path})") != 1 or f"`--agent {key}`" not in readme:
+            raise ValueError(f"Missing or duplicate README entry: {path}")
     agents = set()
     for folder in ("agents", "spare-tokens", "personas"):
         for file in (ROOT / folder).rglob("*.md"):
@@ -73,10 +99,17 @@ def check():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("route", nargs="?", choices=sorted(ROUTES))
+    parser.add_argument("--agent", metavar="ID", help="assemble one agent from the README")
     parser.add_argument("--persona", choices=sorted(PERSONAS))
     parser.add_argument("--check", action="store_true", help="validate links and routes")
     args = parser.parse_args()
-    if args.check:
+    if args.agent is not None:
+        if args.route or args.persona or args.check:
+            parser.error("--agent must be used alone")
+        if args.agent not in agent_index():
+            parser.error("Unknown agent ID. See the list in README.md.")
+        print(single_agent(args.agent))
+    elif args.check:
         check()
     elif args.route:
         if args.persona and args.route == "comparison":
