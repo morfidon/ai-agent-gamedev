@@ -1,0 +1,198 @@
+{
+  "reality": {
+    "title": "What can players actually do?",
+    "steps": [
+      "agents/knowledge/game-knowledge.md",
+      "agents/knowledge/feature-reality-check.md",
+      "agents/implementation/demo-vs-gameplay.md",
+      "agents/design/verification-scenario.md"
+    ]
+  },
+  "knowledge": {
+    "title": "Explain a rule or production chain",
+    "steps": [
+      "agents/knowledge/game-knowledge.md",
+      "agents/knowledge/dependency-explorer.md",
+      "agents/knowledge/production-calculator.md",
+      "agents/knowledge/living-wiki.md"
+    ]
+  },
+  "exploration": {
+    "title": "Improve exploration with existing mechanics",
+    "steps": [
+      "agents/knowledge/game-knowledge.md",
+      "agents/knowledge/feature-reality-check.md",
+      "agents/13-historical-research/historical-source-scout.md",
+      "agents/competitors/competitor-evolution.md",
+      "agents/market/player-feedback-analysis.md",
+      "agents/13-historical-research/technique-transfer.md",
+      "agents/design/constraint-challenge.md",
+      "spare-tokens/game-identity.md",
+      "agents/design/implementation-plan.md",
+      "agents/design/verification-scenario.md"
+    ]
+  },
+  "alternatives": {
+    "title": "Solve a problem under a hard constraint",
+    "steps": [
+      "agents/implementation/existing-solution-finder.md",
+      "agents/competitors/cross-genre-inspiration.md",
+      "agents/design/constraint-challenge.md",
+      "spare-tokens/game-identity.md",
+      "agents/design/implementation-plan.md",
+      "agents/design/verification-scenario.md"
+    ]
+  },
+  "competitors": {
+    "title": "Learn from other games and their updates",
+    "steps": [
+      "agents/competitors/competitor-mechanics-research.md",
+      "agents/competitors/competitor-ux-research.md",
+      "agents/competitors/competitor-evolution.md",
+      "agents/competitors/competitor-failure-research.md",
+      "agents/13-historical-research/technique-transfer.md"
+    ]
+  },
+  "reviews": {
+    "title": "Turn public reviews into tests",
+    "steps": [
+      "agents/competitors/steam-review-mining.md",
+      "agents/market/player-feedback-analysis.md",
+      "agents/competitors/missing-opportunity.md",
+      "agents/knowledge/feature-reality-check.md",
+      "agents/design/verification-scenario.md"
+    ]
+  },
+  "playtest": {
+    "title": "Review a session from a player perspective",
+    "steps": [
+      "spare-tokens/first-ten-minutes.md",
+      "agents/08-exploration/curiosity-and-discovery.md",
+      "agents/05-quality-of-life/error-recovery.md",
+      "agents/design/verification-scenario.md"
+    ]
+  },
+  "family": {
+    "title": "Check builder and explorer co-op",
+    "steps": [
+      "personas/cooperative-family.md",
+      "personas/builder.md",
+      "personas/explorer.md",
+      "agents/10-co-op/cooperative-contribution.md",
+      "agents/10-co-op/join-and-disconnect.md",
+      "agents/design/verification-scenario.md"
+    ]
+  },
+  "art": {
+    "title": "Improve one scene without new assets",
+    "steps": [
+      "agents/visuals/visual-improvement-research.md",
+      "agents/visuals/art-direction-consistency.md",
+      "agents/visuals/visual-readability.md",
+      "agents/visuals/lighting-quality.md",
+      "agents/visuals/visual-performance-tradeoff.md",
+      "agents/design/constraint-challenge.md",
+      "agents/visuals/before-and-after-director.md"
+    ]
+  },
+  "comparison": {
+    "title": "Plan a fair before and after comparison",
+    "steps": [
+      "agents/visuals/before-and-after-director.md",
+      "agents/visuals/blind-comparison.md"
+    ]
+  },
+  "implementation": {
+    "title": "Audit a generated change",
+    "steps": [
+      "agents/implementation/ai-implementation-auditor.md",
+      "agents/implementation/requirement-coverage.md",
+      "agents/implementation/fake-implementation.md",
+      "agents/implementation/hardcoded-solution.md",
+      "agents/implementation/demo-vs-gameplay.md",
+      "agents/implementation/test-manipulation.md",
+      "agents/implementation/scope-creep.md",
+      "agents/implementation/unrequested-behavior-change.md"
+    ]
+  },
+  "history": {
+    "title": "Understand a repeated regression",
+    "steps": [
+      "agents/history/decision-archaeology.md",
+      "agents/history/repeated-fix.md",
+      "agents/history/regression-hunter.md",
+      "agents/history/reintroduced-bug.md",
+      "agents/history/parallel-implementation.md",
+      "agents/design/verification-scenario.md"
+    ]
+  },
+  "hardware": {
+    "title": "Diagnose frame time on a device",
+    "steps": [
+      "agents/11-performance/frame-budget.md",
+      "agents/hardware/hardware-utilization.md",
+      "agents/hardware/cpu-vs-gpu-workload.md",
+      "agents/hardware/multicore-opportunity.md",
+      "agents/14-behavior-preserving-optimization/behavior-equivalence.md"
+    ]
+  },
+  "memory": {
+    "title": "Spend memory to reduce stalls",
+    "steps": [
+      "agents/14-behavior-preserving-optimization/repeated-work.md",
+      "agents/15-memory-and-residency/ram-reuse.md",
+      "agents/15-memory-and-residency/vram-residency.md",
+      "agents/15-memory-and-residency/transfer-cost.md",
+      "agents/15-memory-and-residency/memory-budget-sweep.md",
+      "agents/14-behavior-preserving-optimization/behavior-equivalence.md"
+    ]
+  },
+  "platforms": {
+    "title": "Check refresh rates and display support",
+    "steps": [
+      "agents/hardware/high-refresh-rate.md",
+      "agents/hardware/ultrawide-compatibility.md",
+      "agents/hardware/steam-deck-readiness.md",
+      "agents/hardware/background-application.md",
+      "agents/hardware/low-end-hardware.md"
+    ]
+  },
+  "audio": {
+    "title": "Find a useful sound change",
+    "steps": [
+      "agents/sound/audio-quality-review.md",
+      "agents/sound/missing-audio-opportunity.md",
+      "agents/sound/sound-identity.md",
+      "agents/09-audio/audio-repetition.md",
+      "agents/sound/audio-generation-brief.md"
+    ]
+  },
+  "music": {
+    "title": "Plan adaptive music",
+    "steps": [
+      "agents/sound/music-direction.md",
+      "agents/sound/adaptive-music.md",
+      "agents/09-audio/audio-state.md",
+      "agents/design/verification-scenario.md"
+    ]
+  },
+  "steam": {
+    "title": "Check a game's market positioning",
+    "steps": [
+      "agents/market/market-niche-research.md",
+      "agents/market/unique-selling-point.md",
+      "agents/market/steam-tag-research.md",
+      "agents/market/store-promise-audit.md",
+      "agents/market/demo-conversion.md"
+    ]
+  },
+  "content": {
+    "title": "Turn commits into video ideas",
+    "steps": [
+      "agents/market/content-opportunity.md",
+      "agents/market/trailer-opportunity.md",
+      "agents/market/screenshot-director.md",
+      "agents/market/store-promise-audit.md"
+    ]
+  }
+}
