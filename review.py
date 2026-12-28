@@ -64,8 +64,8 @@ def compose(route, persona=None):
 def check():
     catalog = read("CATALOG.md")
     readme = read("README.md")
-    for key, path in agent_index().items():
-        if readme.count(f"]({path})") != 1 or f"`--agent {key}`" not in readme:
+    for path in agent_index().values():
+        if readme.count(f"]({path})") != 1:
             raise ValueError(f"Missing or duplicate README entry: {path}")
     agents = set()
     for folder in ("agents", "spare-tokens", "personas"):
@@ -107,7 +107,7 @@ def main():
         if args.route or args.persona or args.check:
             parser.error("--agent must be used alone")
         if args.agent not in agent_index():
-            parser.error("Unknown agent ID. See the list in README.md.")
+            parser.error("Unknown agent ID. Use the linked filename without .md in README.md.")
         print(single_agent(args.agent))
     elif args.check:
         check()
