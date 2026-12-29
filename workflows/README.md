@@ -2,6 +2,9 @@
 
 Use the linked file directly or run [review.py](../review.py) to assemble its instructions. Each entry names the inputs to bring.
 
+- [Quick Wins](quick-wins.md) — low-risk local improvements only
+- [Measured](measured.md) — experiment plans for changes with uncertain costs
+- [Structural](structural.md) — architecture proposals for measured bottlenecks
 - [What can players actually do?](reality.md) — Wishlist, target branch and release mode
 - [Explain a rule or production chain](knowledge.md) — Question, item IDs, output target and units
 - [Improve exploration with existing mechanics](exploration.md) — Target area, player goal, source cutoff and forbidden changes

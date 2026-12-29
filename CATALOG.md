@@ -54,6 +54,42 @@
 - [Cooperative Contribution](agents/10-co-op/cooperative-contribution.md) — Can both players make progress toward a shared goal?
 - [Join and Disconnect](agents/10-co-op/join-and-disconnect.md) — Does reconnecting preserve ownership and shared progress?
 
+## Godot quick wins
+
+- [Static Typing](agents/16-godot-quick-wins/static-typing.md) — Where could explicit GDScript types help in code that runs every frame?
+- [Typed Collections](agents/16-godot-quick-wins/typed-collections.md) — Would typing this array actually remove work?
+- [Specialized Math](agents/16-godot-quick-wins/specialized-math.md) — Can I use a type-specific math function without changing the result?
+- [Squared Distance](agents/16-godot-quick-wins/squared-distance.md) — Am I taking square roots just to compare distances?
+- [StringName](agents/16-godot-quick-wins/stringname.md) — Am I converting the same identifier every tick?
+- [Node Reference Cache](agents/16-godot-quick-wins/node-reference-cache.md) — Could I stop looking up the same node each frame?
+- [Constant Expression](agents/16-godot-quick-wins/constant-expression.md) — Which calculations really are constant across the whole run?
+- [Loop Invariant](agents/16-godot-quick-wins/loop-invariant.md) — What can I calculate once before a busy loop?
+- [Temporary Allocation](agents/16-godot-quick-wins/temporary-allocation.md) — Which temporary arrays could I avoid building every frame?
+- [Redundant Conversion](agents/16-godot-quick-wins/redundant-conversion.md) — Do I convert values back and forth without changing anything?
+- [Early Exit](agents/16-godot-quick-wins/early-exit.md) — Can I stop searching once I have the answer?
+- [Repeated Property Access](agents/16-godot-quick-wins/repeated-property-access.md) — Do I keep asking the engine for the same property inside one function?
+- [Built-in Function](agents/16-godot-quick-wins/built-in-function.md) — Does Godot already have a faster equivalent to my helper?
+- [Empty Processing](agents/16-godot-quick-wins/empty-processing.md) — Which nodes wake up every frame just to return?
+- [Debug Overhead](agents/16-godot-quick-wins/debug-overhead.md) — Am I building debug text even in release builds?
+
+## Unnecessary work
+
+- [Unchanged Value](agents/17-unnecessary-work/unchanged-value.md) — Do we keep writing the same value to an expensive setter?
+- [Dirty Flag Opportunity](agents/17-unnecessary-work/dirty-flag-opportunity.md) — Why rebuild the power network when no cable changed?
+- [Duplicate Update](agents/17-unnecessary-work/duplicate-update.md) — Are two systems updating the same object in one tick?
+- [Redundant Signal](agents/17-unnecessary-work/redundant-signal.md) — Does this signal need to fire when nothing changed?
+- [Unnecessary Redraw](agents/17-unnecessary-work/unnecessary-redraw.md) — Why redraw the HUD when the displayed values stay the same?
+- [Invisible Work](agents/17-unnecessary-work/invisible-work.md) — What visual work continues off screen?
+- [Idle Machine](agents/17-unnecessary-work/idle-machine.md) — Which idle machines still perform expensive work each tick?
+- [Duplicate Validation](agents/17-unnecessary-work/duplicate-validation.md) — Are we checking the same trusted data twice?
+- [Unused Result](agents/17-unnecessary-work/unused-result.md) — Which expensive calculations produce a result nobody reads?
+- [Redundant State Update](agents/17-unnecessary-work/redundant-state-update.md) — Do we keep restarting an animation or rebinding a material?
+
+## Performance review
+
+- [Engine Already Does It](agents/18-performance-review/engine-already-does-it.md) — Does this engine version already optimize the work for us?
+- [Performance Optimization Reviewer](agents/18-performance-review/performance-optimization-reviewer.md) — Which suggestions are worth trying in this project?
+
 ## Performance
 
 - [Simulation Scaling](agents/11-performance/simulation-scaling.md) — Which work grows fastest as the world expands?

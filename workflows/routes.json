@@ -194,5 +194,68 @@
       "agents/market/screenshot-director.md",
       "agents/market/store-promise-audit.md"
     ]
+  },
+  "quick-wins": {
+    "title": "What small changes could save work without changing gameplay?",
+    "steps": [
+      "agents/18-performance-review/engine-already-does-it.md",
+      "agents/16-godot-quick-wins/static-typing.md",
+      "agents/16-godot-quick-wins/typed-collections.md",
+      "agents/16-godot-quick-wins/specialized-math.md",
+      "agents/16-godot-quick-wins/squared-distance.md",
+      "agents/16-godot-quick-wins/stringname.md",
+      "agents/16-godot-quick-wins/node-reference-cache.md",
+      "agents/16-godot-quick-wins/constant-expression.md",
+      "agents/16-godot-quick-wins/loop-invariant.md",
+      "agents/16-godot-quick-wins/temporary-allocation.md",
+      "agents/16-godot-quick-wins/redundant-conversion.md",
+      "agents/16-godot-quick-wins/early-exit.md",
+      "agents/16-godot-quick-wins/repeated-property-access.md",
+      "agents/16-godot-quick-wins/built-in-function.md",
+      "agents/16-godot-quick-wins/empty-processing.md",
+      "agents/16-godot-quick-wins/debug-overhead.md",
+      "agents/17-unnecessary-work/unchanged-value.md",
+      "agents/17-unnecessary-work/dirty-flag-opportunity.md",
+      "agents/17-unnecessary-work/duplicate-update.md",
+      "agents/17-unnecessary-work/redundant-signal.md",
+      "agents/17-unnecessary-work/unnecessary-redraw.md",
+      "agents/17-unnecessary-work/invisible-work.md",
+      "agents/17-unnecessary-work/idle-machine.md",
+      "agents/17-unnecessary-work/duplicate-validation.md",
+      "agents/17-unnecessary-work/unused-result.md",
+      "agents/17-unnecessary-work/redundant-state-update.md",
+      "agents/18-performance-review/performance-optimization-reviewer.md"
+    ],
+    "tier": "Quick Wins"
+  },
+  "measured": {
+    "title": "Which optimizations deserve a controlled benchmark?",
+    "steps": [
+      "agents/18-performance-review/engine-already-does-it.md",
+      "agents/11-performance/frame-budget.md",
+      "agents/14-behavior-preserving-optimization/repeated-work.md",
+      "agents/15-memory-and-residency/ram-reuse.md",
+      "agents/15-memory-and-residency/vram-residency.md",
+      "agents/15-memory-and-residency/transfer-cost.md",
+      "agents/15-memory-and-residency/memory-budget-sweep.md",
+      "agents/14-behavior-preserving-optimization/behavior-equivalence.md",
+      "agents/18-performance-review/performance-optimization-reviewer.md"
+    ],
+    "tier": "Measured"
+  },
+  "structural": {
+    "title": "Is this bottleneck big enough to justify a redesign?",
+    "steps": [
+      "agents/18-performance-review/engine-already-does-it.md",
+      "agents/11-performance/simulation-scaling.md",
+      "agents/14-behavior-preserving-optimization/alternative-algorithms.md",
+      "agents/14-behavior-preserving-optimization/data-layout.md",
+      "agents/14-behavior-preserving-optimization/work-scheduling.md",
+      "agents/hardware/multicore-opportunity.md",
+      "agents/hardware/cpu-vs-gpu-workload.md",
+      "agents/14-behavior-preserving-optimization/behavior-equivalence.md",
+      "agents/18-performance-review/performance-optimization-reviewer.md"
+    ],
+    "tier": "Structural"
   }
 }

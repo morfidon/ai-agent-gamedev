@@ -1,5 +1,11 @@
 # Godot review notes
 
+For a focused pass, use [Godot Quick Wins](../workflows/quick-wins.md). Check the target engine version first. These official pages are starting points. Use the matching version for a real project.
+
+- [GDScript typing](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/static_typing.html) — check whether types are already inferred.
+- [Dictionary](https://docs.godotengine.org/en/stable/classes/class_dictionary.html) — preserve snapshots when a loop can erase entries.
+- [Vector2](https://docs.godotengine.org/en/stable/classes/class_vector2.html) — distinguish distance comparisons from computations using actual length.
+
 Start with project.godot, the main scene and relevant autoloads. Follow the instantiated scene through inherited overrides, exported resources, connected signals and runtime connections. Check the project's engine version before interpreting APIs.
 
 - Input: trace the Input Map through GUI focus, event consumption and gameplay handlers. A scripted call to a handler covers only the downstream logic.

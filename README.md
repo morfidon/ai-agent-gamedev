@@ -1,8 +1,8 @@
 ![AI Agent GameDev — Read-only game review toolkit](docs/assets/banner.svg)
 
 <p align="center">
-  <a href="#individual-agents"><strong>111 agents</strong></a> &nbsp; · &nbsp;
-  <a href="#choose-a-workflow"><strong>19 workflows</strong></a> &nbsp; · &nbsp;
+  <a href="#individual-agents"><strong>138 agents</strong></a> &nbsp; · &nbsp;
+  <a href="#choose-a-workflow"><strong>22 workflows</strong></a> &nbsp; · &nbsp;
   <a href="#player-profiles"><strong>10 player profiles</strong></a> &nbsp; · &nbsp;
   <a href="#assemble-a-brief-locally">CLI setup</a> &nbsp; · &nbsp;
   <a href="#try-it-without-a-game">Examples</a>
@@ -20,11 +20,23 @@ Pick a question below. Open the linked file and give it to your coding assistant
 | :--- | :--- |
 | **My game** | [Which features are actually playable?](workflows/reality.md) · [How many machines do I need to produce 60 items a minute?](workflows/knowledge.md) |
 | **AI and code** | [Did AI implement everything I asked for?](workflows/implementation.md) · [Why does this bug keep coming back?](workflows/history.md) |
+| **Small wins** | [Which low-risk changes would actually help my game?](workflows/quick-wins.md) |
+| **Bigger changes** | [What should I benchmark?](workflows/measured.md) · [Do I need to rethink the architecture?](workflows/structural.md) |
 | **Performance** | [What's holding back my FPS?](workflows/hardware.md) · [Would using more RAM or VRAM reduce stuttering?](workflows/memory.md) · [What happens at 165 Hz or on Steam Deck?](workflows/platforms.md) |
 | **Research** | [How did other games solve this?](workflows/competitors.md) · [What do players dislike about similar games?](workflows/reviews.md) |
 | **Players** | [What would confuse someone returning after a month?](workflows/playtest.md) · [Can one player explore while the other builds?](workflows/family.md) |
 | **Sound** | [Are these sounds any good?](workflows/audio.md) · [How should the music change when combat starts?](workflows/music.md) |
 | **Publishing** | [What makes my game worth buying?](workflows/steam.md) · [Which recent changes could I turn into a video?](workflows/content.md) |
+
+### I just want the small wins
+
+> Review the current game branch with quick-wins. Check why the code works this way before suggesting changes. Show only local, reversible improvements that preserve behavior. Give me the exact location, steps and a test for each one.
+
+```sh
+python3 review.py quick-wins
+```
+
+This prints the review instructions. Your assistant inspects the game. **Quick Wins** sets the risk limit. Add `--mode quick` for at most three results. The default keeps every qualifying result. A review can return zero. [See the decision examples](examples/performance-gate.md).
 
 ### What if…
 
@@ -54,7 +66,7 @@ Search with **Ctrl+F** or **⌘F** for a word like `inventory`, `HUD` or `FPS`. 
 | :--- | :--- |
 | <img src="docs/assets/design.svg" alt="" width="24" height="24" align="middle"> **Game design** | [Gameplay completeness](#gameplay-completeness) · [Game feel](#game-feel) · [Progression](#progression) · [Economy](#economy) · [Exploration](#exploration) · [Design](#design) · [Spare tokens](#spare-tokens) |
 | <img src="docs/assets/player.svg" alt="" width="24" height="24" align="middle"> **Player experience** | [Interface](#interface) · [Quality of life](#quality-of-life) · [Co-op](#co-op) · [Animation](#animation) · [Visuals](#visuals) · [Audio playback](#audio-playback) · [Sound design](#sound-design) |
-| <img src="docs/assets/engineering.svg" alt="" width="24" height="24" align="middle"> **Engineering** | [Performance](#performance) · [Behavior-preserving optimization](#behavior-preserving-optimization) · [Memory and residency](#memory-and-residency) · [Hardware](#hardware) · [Release QA](#release-qa) · [Implementation](#implementation) · [Commit history](#commit-history) |
+| <img src="docs/assets/engineering.svg" alt="" width="24" height="24" align="middle"> **Engineering** | [Godot quick wins](#godot-quick-wins) · [Unnecessary work](#unnecessary-work) · [Performance review](#performance-review) · [Performance](#performance) · [Behavior-preserving optimization](#behavior-preserving-optimization) · [Memory and residency](#memory-and-residency) · [Hardware](#hardware) · [Release QA](#release-qa) · [Implementation](#implementation) · [Commit history](#commit-history) |
 | <img src="docs/assets/research.svg" alt="" width="24" height="24" align="middle"> **Research and publishing** | [Game knowledge](#game-knowledge) · [Historical research](#historical-research) · [Competitors](#competitors) · [Steam and content](#steam-and-content) |
 
 ### Game design
@@ -185,6 +197,48 @@ Search with **Ctrl+F** or **⌘F** for a word like `inventory`, `HUD` or `FPS`. 
 ### Engineering
 
 [↑ All areas](#individual-agents)
+
+#### Godot quick wins
+
+| Your question | Agent |
+| :--- | :--- |
+| Where could explicit GDScript types help in code that runs every frame? | **[Static Typing](agents/16-godot-quick-wins/static-typing.md)** |
+| Would typing this array actually remove work? | **[Typed Collections](agents/16-godot-quick-wins/typed-collections.md)** |
+| Can I use a type-specific math function without changing the result? | **[Specialized Math](agents/16-godot-quick-wins/specialized-math.md)** |
+| Am I taking square roots just to compare distances? | **[Squared Distance](agents/16-godot-quick-wins/squared-distance.md)** |
+| Am I converting the same identifier every tick? | **[StringName](agents/16-godot-quick-wins/stringname.md)** |
+| Could I stop looking up the same node each frame? | **[Node Reference Cache](agents/16-godot-quick-wins/node-reference-cache.md)** |
+| Which calculations really are constant across the whole run? | **[Constant Expression](agents/16-godot-quick-wins/constant-expression.md)** |
+| What can I calculate once before a busy loop? | **[Loop Invariant](agents/16-godot-quick-wins/loop-invariant.md)** |
+| Which temporary arrays could I avoid building every frame? | **[Temporary Allocation](agents/16-godot-quick-wins/temporary-allocation.md)** |
+| Do I convert values back and forth without changing anything? | **[Redundant Conversion](agents/16-godot-quick-wins/redundant-conversion.md)** |
+| Can I stop searching once I have the answer? | **[Early Exit](agents/16-godot-quick-wins/early-exit.md)** |
+| Do I keep asking the engine for the same property inside one function? | **[Repeated Property Access](agents/16-godot-quick-wins/repeated-property-access.md)** |
+| Does Godot already have a faster equivalent to my helper? | **[Built-in Function](agents/16-godot-quick-wins/built-in-function.md)** |
+| Which nodes wake up every frame just to return? | **[Empty Processing](agents/16-godot-quick-wins/empty-processing.md)** |
+| Am I building debug text even in release builds? | **[Debug Overhead](agents/16-godot-quick-wins/debug-overhead.md)** |
+
+#### Unnecessary work
+
+| Your question | Agent |
+| :--- | :--- |
+| Do we keep writing the same value to an expensive setter? | **[Unchanged Value](agents/17-unnecessary-work/unchanged-value.md)** |
+| Why rebuild the power network when no cable changed? | **[Dirty Flag Opportunity](agents/17-unnecessary-work/dirty-flag-opportunity.md)** |
+| Are two systems updating the same object in one tick? | **[Duplicate Update](agents/17-unnecessary-work/duplicate-update.md)** |
+| Does this signal need to fire when nothing changed? | **[Redundant Signal](agents/17-unnecessary-work/redundant-signal.md)** |
+| Why redraw the HUD when the displayed values stay the same? | **[Unnecessary Redraw](agents/17-unnecessary-work/unnecessary-redraw.md)** |
+| What visual work continues off screen? | **[Invisible Work](agents/17-unnecessary-work/invisible-work.md)** |
+| Which idle machines still perform expensive work each tick? | **[Idle Machine](agents/17-unnecessary-work/idle-machine.md)** |
+| Are we checking the same trusted data twice? | **[Duplicate Validation](agents/17-unnecessary-work/duplicate-validation.md)** |
+| Which expensive calculations produce a result nobody reads? | **[Unused Result](agents/17-unnecessary-work/unused-result.md)** |
+| Do we keep restarting an animation or rebinding a material? | **[Redundant State Update](agents/17-unnecessary-work/redundant-state-update.md)** |
+
+#### Performance review
+
+| Your question | Agent |
+| :--- | :--- |
+| Does this engine version already optimize the work for us? | **[Engine Already Does It](agents/18-performance-review/engine-already-does-it.md)** |
+| Which suggestions are worth trying in this project? | **[Performance Optimization Reviewer](agents/18-performance-review/performance-optimization-reviewer.md)** |
 
 #### Performance
 

@@ -26,3 +26,6 @@
 - [Sound](../agents/sound/)
 - [Market](../agents/market/)
 - [Design](../agents/design/)
+- [Godot quick wins](../agents/16-godot-quick-wins/)
+- [Unnecessary work](../agents/17-unnecessary-work/)
+- [Performance review](../agents/18-performance-review/)

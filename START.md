@@ -8,6 +8,9 @@ Default to Standard. Quick returns at most three supported findings. Standard an
 
 Select one [workflow](workflows/README.md) by the player's question. Read the linked specialist instructions in order. Apply an optional [player profile](personas/README.md) throughout. Keep one evidence ledger, merge duplicates and return a single answer. A profile describes a test perspective and cannot replace player observations.
 
+- "Only small, low-risk speedups" → [Quick Wins](workflows/quick-wins.md). Keep this tier even in Deep mode.
+- "Compare costs before changing anything" → [Measured](workflows/measured.md)
+- "Is a redesign warranted?" → [Structural](workflows/structural.md)
 - "Which features work?" → [Reality check](workflows/reality.md)
 - "What did the last AI change miss?" → [Implementation audit](workflows/implementation.md)
 - "Use existing systems and older sources" → [Exploration](workflows/exploration.md)

@@ -42,6 +42,15 @@ def mode_header(mode):
     return f"Review mode: {mode.title()}. Apply it to the whole request."
 
 
+GATE_START = "<!-- performance-gate -->"
+GATE_END = "<!-- /performance-gate -->"
+GATE_TITLE = "## Performance recommendation gate"
+
+
+def performance_gate():
+    return read("guides/performance.md").split("\n\n", 1)[1]
+
+
 def specialist(path):
     body, _, rest = read(path).partition(START)
     shared, _, tail = rest.partition(END)
@@ -49,7 +58,19 @@ def specialist(path):
     expected = "## Scope and modes" + expected.split("[Copyable report template]")[0].rstrip()
     if shared.strip() != expected or tail.strip() or END not in rest:
         raise ValueError(f"Standalone reporting rules out of sync: {path}")
+    if GATE_START in body:
+        local, _, section = body.partition(GATE_START)
+        gate, end, extra = section.partition(GATE_END)
+        if not end or extra.strip() or gate.strip() != performance_gate():
+            raise ValueError(f"Stale performance gate: {path}")
+        body = local
     return body.strip()
+
+
+def gate_for(paths):
+    if any(GATE_START in read(path) for path in paths):
+        return [performance_gate()]
+    return []
 
 
 def rules():
@@ -66,8 +87,16 @@ def single_agent(key, mode="standard"):
     return "\n\n---\n\n".join([
         mode_header(mode),
         f"Use only the specialist in {path}. Do not start a workflow.",
-        *rules(), f"Source file: {path}\n\n{specialist(path)}",
+        *rules(), *gate_for([path]), f"Source file: {path}\n\n{specialist(path)}",
     ])
+
+
+def compact_check(body):
+    """Keep the specialist method and veto in the combined Quick Wins brief."""
+    method = body.split("## Method\n", 1)[1].split("## What to look for", 1)[0]
+    checks = [line for line in method.splitlines() if line.startswith(("1.", "2.", "3."))]
+    veto = next(line for line in body.splitlines() if line.startswith("- Counterevidence"))
+    return "\n".join([body.splitlines()[0], *checks, veto])
 
 
 def compose(route, persona=None, mode="standard"):
@@ -78,7 +107,10 @@ def compose(route, persona=None, mode="standard"):
         if selected not in steps:
             steps.insert(0, selected)
     parts = [mode_header(mode), read(f"workflows/{route}.md"), *rules()]
-    if route in {"memory", "platforms", "hardware", "art"}:
+    if "tier" in spec:
+        parts.insert(0, f"Report only this performance tier: {spec['tier']}.")
+    parts.extend(gate_for(steps))
+    if route in {"measured", "structural", "memory", "platforms", "hardware", "art"}:
         parts.append(read("workflows/optimization.md"))
     if route in {"exploration", "competitors", "art"}:
         parts.append(read("workflows/research.md"))
@@ -86,6 +118,11 @@ def compose(route, persona=None, mode="standard"):
         steps = steps[:1]
     for path in steps:
         body = read(path) if path.startswith("personas/") else specialist(path)
+        # Keep the actual rejection control, omit duplicated example blocks.
+        if route == "quick-wins" and not path.startswith("personas/"):
+            body = compact_check(body)
+        elif spec.get("tier") and GATE_START in read(path):
+            body = body.split("## Worked example")[0].strip()
         parts.append(f"Source file: {path}\n\n{body}")
     return "\n\n---\n\n".join(parts)
 
@@ -132,6 +169,8 @@ def check():
                 raise ValueError(f"Invalid step in {name}: {path}")
         for mode in MODES:
             brief = compose(name, mode=mode)
+            if spec.get("tier") and brief.count(GATE_TITLE) != 1:
+                raise ValueError(f"Missing or duplicate performance gate: {name}")
             if brief.count("## Expected output format") != 1:
                 raise ValueError(f"Invalid workflow report: {name}")
     print(f"Checked {len(agents)} catalog entries and {len(ROUTES)} routes.")

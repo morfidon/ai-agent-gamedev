@@ -2,6 +2,8 @@
 
 Use the [review protocol](../PROTOCOL.md). Default to analysis and an experiment plan. Never edit the game during review. If no comparable builds, measurements or approved test setup exist, label the result **untested**.
 
+Apply the [performance gate](../guides/performance.md) before returning any recommendation. Use [Quick Wins](quick-wins.md), [Measured](measured.md) or [Structural](structural.md) if the user requests one tier. Unsuccessful experiments may inform a requested benchmark report but never count as recommendations.
+
 ## 1. Freeze the contract
 
 Record build, engine version, device, route, world seed, input trace, settings and target metric. Choose the acceptance threshold before examining results. Preserve simulation ticks, input response, collision results, inventory, RNG state, tie order, events, save/load, networking, visual detail and audio timing where applicable. Maintain exact observable results unless the project explicitly defines tolerances. Treat quality reductions and altered update frequencies as separate design proposals.
