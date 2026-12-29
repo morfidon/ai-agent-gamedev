@@ -1,8 +1,8 @@
 ![AI Agent GameDev — Read-only game review toolkit](docs/assets/banner.svg)
 
 <p align="center">
-  <a href="#individual-agents"><strong>154 agents</strong></a> &nbsp; · &nbsp;
-  <a href="#choose-a-workflow"><strong>23 workflows</strong></a> &nbsp; · &nbsp;
+  <a href="#individual-agents"><strong>201 agents</strong></a> &nbsp; · &nbsp;
+  <a href="#choose-a-workflow"><strong>29 workflows</strong></a> &nbsp; · &nbsp;
   <a href="#player-profiles"><strong>10 player profiles</strong></a> &nbsp; · &nbsp;
   <a href="#assemble-a-brief-locally">CLI setup</a> &nbsp; · &nbsp;
   <a href="#try-it-without-a-game">Examples</a>
@@ -20,6 +20,8 @@ Pick a question below. Open the linked file and give it to your coding assistant
 | :--- | :--- |
 | **My game** | [Which features are actually playable?](workflows/reality.md) · [How many machines do I need to produce 60 items a minute?](workflows/knowledge.md) |
 | **AI and code** | [Did AI implement everything I asked for?](workflows/implementation.md) · [Why does this bug keep coming back?](workflows/history.md) |
+| **Assets** | [Where should I start?](workflows/asset-optimization.md) · [Are my textures too big?](workflows/texture-optimization.md) · [Can I free VRAM?](workflows/vram-reduction.md) |
+| **Shipping** | [Shrink the build](workflows/build-size.md) · [Bake more before launch](workflows/asset-prebaking.md) · [Check quality after compression](workflows/asset-quality-check.md) |
 | **Hitches** | [Can we start loading when I hover over a button so the click feels instant?](workflows/hitch-prevention.md) |
 | **Small wins** | [Which low-risk changes would actually help my game?](workflows/quick-wins.md) |
 | **Bigger changes** | [What should I benchmark?](workflows/measured.md) · [Do I need to rethink the architecture?](workflows/structural.md) |
@@ -67,6 +69,7 @@ Search with **Ctrl+F** or **⌘F** for a word like `inventory`, `HUD` or `FPS`. 
 | :--- | :--- |
 | <img src="docs/assets/design.svg" alt="" width="24" height="24" align="middle"> **Game design** | [Gameplay completeness](#gameplay-completeness) · [Game feel](#game-feel) · [Progression](#progression) · [Economy](#economy) · [Exploration](#exploration) · [Design](#design) · [Spare tokens](#spare-tokens) |
 | <img src="docs/assets/player.svg" alt="" width="24" height="24" align="middle"> **Player experience** | [Interface](#interface) · [Quality of life](#quality-of-life) · [Co-op](#co-op) · [Animation](#animation) · [Visuals](#visuals) · [Audio playback](#audio-playback) · [Sound design](#sound-design) |
+| **[Asset optimization](#asset-optimization)** | [Textures and resolution](#textures-and-resolution) · [Animation and baking](#animation-and-baking) · [Audio assets](#audio-assets) · [Models and geometry](#models-and-geometry) · [Export and patches](#export-and-patches) · [Quality checks](#quality-checks) |
 | <img src="docs/assets/engineering.svg" alt="" width="24" height="24" align="middle"> **Engineering** | [Hitch prevention](#hitch-prevention) · [Godot quick wins](#godot-quick-wins) · [Unnecessary work](#unnecessary-work) · [Performance review](#performance-review) · [Performance](#performance) · [Behavior-preserving optimization](#behavior-preserving-optimization) · [Memory and residency](#memory-and-residency) · [Hardware](#hardware) · [Release QA](#release-qa) · [Implementation](#implementation) · [Commit history](#commit-history) |
 | <img src="docs/assets/research.svg" alt="" width="24" height="24" align="middle"> **Research and publishing** | [Game knowledge](#game-knowledge) · [Historical research](#historical-research) · [Competitors](#competitors) · [Steam and content](#steam-and-content) |
 
@@ -194,6 +197,87 @@ Search with **Ctrl+F** or **⌘F** for a word like `inventory`, `HUD` or `FPS`. 
 | Does this music still fit after half an hour of building? | **[Music Direction](agents/sound/music-direction.md)** |
 | What happens to the music if I leave combat and jump right back in? | **[Adaptive Music](agents/sound/adaptive-music.md)** |
 | How would I describe the sound I need so someone could make it? | **[Audio Generation Brief](agents/sound/audio-generation-brief.md)** |
+
+### Asset optimization
+
+[Snake case study and manifest calculator](examples/asset-study.md) · [↑ All areas](#individual-agents)
+
+#### Textures and resolution
+
+| Your question | Agent |
+| :--- | :--- |
+| Is this 4K icon ever bigger than a thumbnail? | **[Asset Resolution Auditor](agents/20-asset-optimization/asset-resolution-auditor.md)** |
+| How many pixels does this texture actually cover? | **[Screen Space Usage](agents/20-asset-optimization/screen-space-usage.md)** |
+| Would separate low and high resolution assets help? | **[Resolution Variant](agents/20-asset-optimization/resolution-variant.md)** |
+| Could a different GPU format free memory without visible artifacts? | **[Texture Compression](agents/20-asset-optimization/texture-compression.md)** |
+| Does this opaque image need alpha? | **[Alpha Channel Auditor](agents/20-asset-optimization/alpha-channel-auditor.md)** |
+| Which images need mipmaps and which never shrink? | **[Mipmap Analyzer](agents/20-asset-optimization/mipmap-analyzer.md)** |
+| Do these masks need four color channels? | **[Texture Format](agents/20-asset-optimization/texture-format.md)** |
+| How much empty space surrounds each sprite? | **[Transparent Padding](agents/20-asset-optimization/transparent-padding.md)** |
+| Are we loading the same pixels under different names? | **[Duplicate Texture](agents/20-asset-optimization/duplicate-texture.md)** |
+| Why does this sprite blur or shimmer at certain scales? | **[Texture Filtering](agents/20-asset-optimization/texture-filtering.md)** |
+| Could several masks share one texture sample? | **[Texture Channel Packing](agents/20-asset-optimization/texture-channel-packing.md)** |
+
+#### Animation and baking
+
+| Your question | Agent |
+| :--- | :--- |
+| Would grouping sprites actually reduce draw calls? | **[Texture Atlas Opportunity](agents/20-asset-optimization/texture-atlas-opportunity.md)** |
+| How much of this atlas is unused? | **[Atlas Packing Efficiency](agents/20-asset-optimization/atlas-packing-efficiency.md)** |
+| Can a large animation sheet use smaller pages? | **[Sprite Sheet Optimization](agents/20-asset-optimization/sprite-sheet-optimization.md)** |
+| Can identical frames share pixels without changing timing? | **[Duplicate Animation Frames](agents/20-asset-optimization/duplicate-animation-frames.md)** |
+| Do animation frames need to be this large? | **[Animation Resolution](agents/20-asset-optimization/animation-resolution.md)** |
+| Could we store fewer frames and keep the same motion? | **[Animation Frame Rate](agents/20-asset-optimization/animation-frame-rate.md)** |
+| How many animation pages coexist during transitions? | **[Animation Memory Budget](agents/20-asset-optimization/animation-memory-budget.md)** |
+| Why build the same sprite atlas on every launch? | **[Prebuilt Atlas](agents/20-asset-optimization/prebuilt-atlas.md)** |
+| What can we calculate once before shipping? | **[Build Time vs Runtime](agents/20-asset-optimization/build-time-vs-runtime.md)** |
+
+#### Audio assets
+
+| Your question | Agent |
+| :--- | :--- |
+| Would a smaller audio file cost more CPU during playback? | **[Audio Format Optimization](agents/20-asset-optimization/audio-format-optimization.md)** |
+| Does this sound need its current sample rate? | **[Audio Sample Rate](agents/20-asset-optimization/audio-sample-rate.md)** |
+| Are both audio channels carrying the same sound? | **[Stereo vs Mono](agents/20-asset-optimization/stereo-vs-mono.md)** |
+| Is this silence wasted or part of the animation? | **[Audio Silence Removal](agents/20-asset-optimization/audio-silence-removal.md)** |
+| Do separate sound files contain the same recording? | **[Duplicate Audio](agents/20-asset-optimization/duplicate-audio.md)** |
+| Which clips should stay in RAM and which should stream? | **[Audio Streaming Strategy](agents/20-asset-optimization/audio-streaming-strategy.md)** |
+| Does decoding sound cause the spike during combat? | **[Audio Decode Cost](agents/20-asset-optimization/audio-decode-cost.md)** |
+
+#### Models and geometry
+
+| Your question | Agent |
+| :--- | :--- |
+| Which models have more triangles than the camera can show? | **[Mesh Complexity](agents/20-asset-optimization/mesh-complexity.md)** |
+| Where could simpler models help at a distance? | **[LOD Opportunity](agents/20-asset-optimization/lod-opportunity.md)** |
+| Which faces can never be seen? | **[Hidden Geometry](agents/20-asset-optimization/hidden-geometry.md)** |
+| Can smaller vertex buffers preserve the shape? | **[Mesh Compression](agents/20-asset-optimization/mesh-compression.md)** |
+| Do these objects really need separate geometry? | **[Duplicate Mesh](agents/20-asset-optimization/duplicate-mesh.md)** |
+| Could these materials share a draw state? | **[Material Consolidation](agents/20-asset-optimization/material-consolidation.md)** |
+| Which vertex data does the renderer never read? | **[Vertex Attribute](agents/20-asset-optimization/vertex-attribute.md)** |
+| Is the physics shape more detailed than gameplay requires? | **[Collision Mesh Optimization](agents/20-asset-optimization/collision-mesh-optimization.md)** |
+| Can repeated props share one draw without hurting culling? | **[Mesh Instancing](agents/20-asset-optimization/mesh-instancing.md)** |
+| Which bones and tracks are really unused? | **[Skeleton Optimization](agents/20-asset-optimization/skeleton-optimization.md)** |
+| Could distant objects use a cheaper representation? | **[Impostor Opportunity](agents/20-asset-optimization/impostor-opportunity.md)** |
+
+#### Export and patches
+
+| Your question | Agent |
+| :--- | :--- |
+| Which assets are shipped but apparently unreachable? | **[Unused Asset Hunter](agents/20-asset-optimization/unused-asset-hunter.md)** |
+| What made it into the release package by accident? | **[Export Waste](agents/20-asset-optimization/export-waste.md)** |
+| Are we shipping editable masters alongside runtime copies? | **[Source Asset Exclusion](agents/20-asset-optimization/source-asset-exclusion.md)** |
+| Which identical files are stored twice in the build? | **[Duplicate File](agents/20-asset-optimization/duplicate-file.md)** |
+| Are QA screenshots and development fixtures in the release? | **[Debug Asset](agents/20-asset-optimization/debug-asset.md)** |
+| Which change made the download or installation bigger? | **[Build Size Regression](agents/20-asset-optimization/build-size-regression.md)** |
+| Are we shipping duplicate images for each language? | **[Localization Asset](agents/20-asset-optimization/localization-asset.md)** |
+| Why does changing one icon trigger a huge update? | **[Patch Size Optimization](agents/20-asset-optimization/patch-size-optimization.md)** |
+
+#### Quality checks
+
+| Your question | Agent |
+| :--- | :--- |
+| Did the smaller build lose anything players can see or hear? | **[Asset Quality Preservation](agents/20-asset-optimization/asset-quality-preservation.md)** |
 
 ### Engineering
 

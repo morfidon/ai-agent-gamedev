@@ -119,7 +119,8 @@ def compose(route, persona=None, mode="standard"):
     for path in steps:
         body = read(path) if path.startswith("personas/") else specialist(path)
         # Keep the actual rejection control, omit duplicated example blocks.
-        if route in {"quick-wins", "hitch-prevention"} and not path.startswith("personas/"):
+        if path.startswith("agents/20-") or (route in {"quick-wins", "hitch-prevention"}
+                                             and not path.startswith("personas/")):
             body = compact_check(body)
         elif spec.get("tier") and GATE_START in read(path):
             body = body.split("## Worked example")[0].strip()

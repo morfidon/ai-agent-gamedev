@@ -109,6 +109,56 @@
 - [Shader and Pipeline Warmup](agents/19-hitch-prevention/shader-and-pipeline-warmup.md) — Does the first draw still hitch after the mesh is in RAM?
 - [Predictive Loading Reviewer](agents/19-hitch-prevention/predictive-loading-reviewer.md) — Did we remove the hitch or just move it to hover, startup or cleanup?
 
+## Asset optimization
+
+- [Asset Resolution Auditor](agents/20-asset-optimization/asset-resolution-auditor.md) — Is this 4K icon ever bigger than a thumbnail?
+- [Screen Space Usage](agents/20-asset-optimization/screen-space-usage.md) — How many pixels does this texture actually cover?
+- [Resolution Variant](agents/20-asset-optimization/resolution-variant.md) — Would separate low and high resolution assets help?
+- [Texture Compression](agents/20-asset-optimization/texture-compression.md) — Could a different GPU format free memory without visible artifacts?
+- [Alpha Channel Auditor](agents/20-asset-optimization/alpha-channel-auditor.md) — Does this opaque image need alpha?
+- [Mipmap Analyzer](agents/20-asset-optimization/mipmap-analyzer.md) — Which images need mipmaps and which never shrink?
+- [Texture Format](agents/20-asset-optimization/texture-format.md) — Do these masks need four color channels?
+- [Transparent Padding](agents/20-asset-optimization/transparent-padding.md) — How much empty space surrounds each sprite?
+- [Duplicate Texture](agents/20-asset-optimization/duplicate-texture.md) — Are we loading the same pixels under different names?
+- [Texture Filtering](agents/20-asset-optimization/texture-filtering.md) — Why does this sprite blur or shimmer at certain scales?
+- [Texture Channel Packing](agents/20-asset-optimization/texture-channel-packing.md) — Could several masks share one texture sample?
+- [Texture Atlas Opportunity](agents/20-asset-optimization/texture-atlas-opportunity.md) — Would grouping sprites actually reduce draw calls?
+- [Atlas Packing Efficiency](agents/20-asset-optimization/atlas-packing-efficiency.md) — How much of this atlas is unused?
+- [Sprite Sheet Optimization](agents/20-asset-optimization/sprite-sheet-optimization.md) — Can a large animation sheet use smaller pages?
+- [Duplicate Animation Frames](agents/20-asset-optimization/duplicate-animation-frames.md) — Can identical frames share pixels without changing timing?
+- [Animation Resolution](agents/20-asset-optimization/animation-resolution.md) — Do animation frames need to be this large?
+- [Animation Frame Rate](agents/20-asset-optimization/animation-frame-rate.md) — Could we store fewer frames and keep the same motion?
+- [Animation Memory Budget](agents/20-asset-optimization/animation-memory-budget.md) — How many animation pages coexist during transitions?
+- [Prebuilt Atlas](agents/20-asset-optimization/prebuilt-atlas.md) — Why build the same sprite atlas on every launch?
+- [Build Time vs Runtime](agents/20-asset-optimization/build-time-vs-runtime.md) — What can we calculate once before shipping?
+- [Audio Format Optimization](agents/20-asset-optimization/audio-format-optimization.md) — Would a smaller audio file cost more CPU during playback?
+- [Audio Sample Rate](agents/20-asset-optimization/audio-sample-rate.md) — Does this sound need its current sample rate?
+- [Stereo vs Mono](agents/20-asset-optimization/stereo-vs-mono.md) — Are both audio channels carrying the same sound?
+- [Audio Silence Removal](agents/20-asset-optimization/audio-silence-removal.md) — Is this silence wasted or part of the animation?
+- [Duplicate Audio](agents/20-asset-optimization/duplicate-audio.md) — Do separate sound files contain the same recording?
+- [Audio Streaming Strategy](agents/20-asset-optimization/audio-streaming-strategy.md) — Which clips should stay in RAM and which should stream?
+- [Audio Decode Cost](agents/20-asset-optimization/audio-decode-cost.md) — Does decoding sound cause the spike during combat?
+- [Mesh Complexity](agents/20-asset-optimization/mesh-complexity.md) — Which models have more triangles than the camera can show?
+- [LOD Opportunity](agents/20-asset-optimization/lod-opportunity.md) — Where could simpler models help at a distance?
+- [Hidden Geometry](agents/20-asset-optimization/hidden-geometry.md) — Which faces can never be seen?
+- [Mesh Compression](agents/20-asset-optimization/mesh-compression.md) — Can smaller vertex buffers preserve the shape?
+- [Duplicate Mesh](agents/20-asset-optimization/duplicate-mesh.md) — Do these objects really need separate geometry?
+- [Material Consolidation](agents/20-asset-optimization/material-consolidation.md) — Could these materials share a draw state?
+- [Vertex Attribute](agents/20-asset-optimization/vertex-attribute.md) — Which vertex data does the renderer never read?
+- [Collision Mesh Optimization](agents/20-asset-optimization/collision-mesh-optimization.md) — Is the physics shape more detailed than gameplay requires?
+- [Mesh Instancing](agents/20-asset-optimization/mesh-instancing.md) — Can repeated props share one draw without hurting culling?
+- [Skeleton Optimization](agents/20-asset-optimization/skeleton-optimization.md) — Which bones and tracks are really unused?
+- [Impostor Opportunity](agents/20-asset-optimization/impostor-opportunity.md) — Could distant objects use a cheaper representation?
+- [Unused Asset Hunter](agents/20-asset-optimization/unused-asset-hunter.md) — Which assets are shipped but apparently unreachable?
+- [Export Waste](agents/20-asset-optimization/export-waste.md) — What made it into the release package by accident?
+- [Source Asset Exclusion](agents/20-asset-optimization/source-asset-exclusion.md) — Are we shipping editable masters alongside runtime copies?
+- [Duplicate File](agents/20-asset-optimization/duplicate-file.md) — Which identical files are stored twice in the build?
+- [Debug Asset](agents/20-asset-optimization/debug-asset.md) — Are QA screenshots and development fixtures in the release?
+- [Build Size Regression](agents/20-asset-optimization/build-size-regression.md) — Which change made the download or installation bigger?
+- [Localization Asset](agents/20-asset-optimization/localization-asset.md) — Are we shipping duplicate images for each language?
+- [Patch Size Optimization](agents/20-asset-optimization/patch-size-optimization.md) — Why does changing one icon trigger a huge update?
+- [Asset Quality Preservation](agents/20-asset-optimization/asset-quality-preservation.md) — Did the smaller build lose anything players can see or hear?
+
 ## Performance
 
 - [Simulation Scaling](agents/11-performance/simulation-scaling.md) — Which work grows fastest as the world expands?

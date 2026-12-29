@@ -2,6 +2,12 @@
 
 Use the linked file directly or run [review.py](../review.py) to assemble its instructions. Each entry names the inputs to bring.
 
+- [Which assets are worth optimizing first?](asset-optimization.md)
+- [Are we shipping textures larger than players can see?](texture-optimization.md)
+- [Why is the release build so large?](build-size.md)
+- [What is using GPU memory right now?](vram-reduction.md)
+- [What could we prepare before shipping the game?](asset-prebaking.md)
+- [Did we lose quality after compression?](asset-quality-check.md)
 - [Hitch prevention](hitch-prevention.md) — anticipate player actions and check whole-session frame spikes
 - [Quick Wins](quick-wins.md) — low-risk local improvements only
 - [Measured](measured.md) — experiment plans for changes with uncertain costs
