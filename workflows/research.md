@@ -19,4 +19,4 @@ Use [Historical Source Scout](../agents/13-historical-research/historical-source
 
 Use [Technique Transfer](../agents/13-historical-research/technique-transfer.md). Check for an existing implementation first. Cite one real target location per recommendation. Explain what fails if the old assumptions change. For UX, propose an unprompted playtest with a result that could disprove the idea. For performance, apply the [experiment gates](optimization.md).
 
-Return the queries, cutoff, up to three [source cards](../templates/source.md), rejected alternatives and one next experiment. Keep source claims separate from your interpretation. See the [worked example](../examples/terrain.md).
+Return the queries, cutoff, the relevant [source cards](../templates/source.md), rejected alternatives and one next experiment. Keep source claims separate from your interpretation. See the [worked example](../examples/terrain.md).

@@ -16,6 +16,6 @@ Read the [protocol](../PROTOCOL.md) and [evidence guide](../guides/evidence.md).
 
 ## Hand back
 
-Give one consolidated answer, the inspected revision, the decisive evidence, what remains untested and the next verification step. Keep the target read-only.
+Use the shared report format once. Merge duplicate causes across steps and keep all distinct findings in Standard and Deep. In Quick, select up to three across the whole workflow. Preserve the requested deliverable. For each issue, show evidence, both confidence scores with reasons, priority inputs, ordered next steps, risks and an acceptance test. Identify gaps and unrun checks. Keep the target read-only.
 
 To assemble the brief locally, run `python3 review.py audio` from the toolkit root.

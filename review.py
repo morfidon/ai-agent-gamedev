@@ -31,25 +31,53 @@ def agent_index():
     return index
 
 
-def single_agent(key):
+MODES = ("quick", "standard", "deep")
+START = "<!-- shared-report -->"
+END = "<!-- /shared-report -->"
+
+
+def mode_header(mode):
+    if mode not in MODES:
+        raise ValueError(f"Unknown mode: {mode}")
+    return f"Review mode: {mode.title()}. Apply it to the whole request."
+
+
+def specialist(path):
+    body, _, rest = read(path).partition(START)
+    shared, _, tail = rest.partition(END)
+    expected = read("PROTOCOL.md").split("## Scope and modes", 1)[1]
+    expected = "## Scope and modes" + expected.split("[Copyable report template]")[0].rstrip()
+    if shared.strip() != expected or tail.strip() or END not in rest:
+        raise ValueError(f"Standalone reporting rules out of sync: {path}")
+    return body.strip()
+
+
+def rules():
+    protocol = read("PROTOCOL.md").split("[Copyable report template]")[0].rstrip()
+    template = read("templates/finding.md").split("## Expected output format", 1)[1]
+    template = "## Expected output format" + template.split("See the [scoring rules]")[0].rstrip()
+    if template not in protocol:
+        raise ValueError("Report template differs from PROTOCOL.md")
+    return [protocol, read("guides/evidence.md")]
+
+
+def single_agent(key, mode="standard"):
     path = agent_index()[key]
     return "\n\n---\n\n".join([
-        f"Use only the specialist in {path}. Apply shared rules as needed. "
-        "Do not start a workflow or delegate to other specialists.",
-        read("PROTOCOL.md"), read("guides/evidence.md"),
-        f"Source file: {path}\n\n{read(path)}",
+        mode_header(mode),
+        f"Use only the specialist in {path}. Do not start a workflow.",
+        *rules(), f"Source file: {path}\n\n{specialist(path)}",
     ])
 
 
-def compose(route, persona=None):
+def compose(route, persona=None, mode="standard"):
     spec = ROUTES[route]
     steps = list(spec["steps"])
     if persona:
         selected = f"personas/{persona}.md"
         if selected not in steps:
             steps.insert(0, selected)
-    parts = [read(f"workflows/{route}.md"), read("PROTOCOL.md"),
-             read("guides/evidence.md")]
+    parts = [mode_header(mode), read(f"workflows/{route}.md"), *rules()]
     if route in {"memory", "platforms", "hardware", "art"}:
         parts.append(read("workflows/optimization.md"))
     if route in {"exploration", "competitors", "art"}:
@@ -57,14 +85,24 @@ def compose(route, persona=None):
     if route == "comparison":
         steps = steps[:1]
     for path in steps:
-        parts.append(f"Source file: {path}\n\n{read(path)}")
+        body = read(path) if path.startswith("personas/") else specialist(path)
+        parts.append(f"Source file: {path}\n\n{body}")
     return "\n\n---\n\n".join(parts)
 
 
 def check():
     catalog = read("CATALOG.md")
     readme = read("README.md")
-    for path in agent_index().values():
+    for key, path in agent_index().items():
+        body = specialist(path)
+        for section in ("Role and goal", "Required context", "Method",
+                        "What to look for", "Specialist output"):
+            if f"## {section}" not in body:
+                raise ValueError(f"Missing {section}: {path}")
+        if "```text" not in body or "Counterevidence" not in body:
+            raise ValueError(f"Missing example or counterevidence: {path}")
+        if single_agent(key).count("## Expected output format") != 1:
+            raise ValueError(f"Invalid report template: {path}")
         if readme.count(f"]({path})") != 1:
             raise ValueError(f"Missing or duplicate README entry: {path}")
     agents = set()
@@ -92,7 +130,10 @@ def check():
         for path in spec["steps"]:
             if path not in agents or f"](../{path})" not in doc:
                 raise ValueError(f"Invalid step in {name}: {path}")
-        compose(name)
+        for mode in MODES:
+            brief = compose(name, mode=mode)
+            if brief.count("## Expected output format") != 1:
+                raise ValueError(f"Invalid workflow report: {name}")
     print(f"Checked {len(agents)} catalog entries and {len(ROUTES)} routes.")
 
 
@@ -102,19 +143,23 @@ def main():
     parser.add_argument("--agent", metavar="ID", help="assemble one agent from the README")
     parser.add_argument("--persona", choices=sorted(PERSONAS))
     parser.add_argument("--check", action="store_true", help="validate links and routes")
+    parser.add_argument("--mode", choices=MODES, help="review depth (default: standard)")
     args = parser.parse_args()
+    if args.mode and (args.check or not (args.route or args.agent)):
+        parser.error("--mode requires an agent or workflow")
+    mode = args.mode or "standard"
     if args.agent is not None:
         if args.route or args.persona or args.check:
-            parser.error("--agent must be used alone")
+            parser.error("--agent accepts only --mode")
         if args.agent not in agent_index():
             parser.error("Unknown agent ID. Use the linked filename without .md in README.md.")
-        print(single_agent(args.agent))
+        print(single_agent(args.agent, mode))
     elif args.check:
         check()
     elif args.route:
         if args.persona and args.route == "comparison":
             parser.error("Use a separate evaluator without persona context.")
-        print(compose(args.route, args.persona))
+        print(compose(args.route, args.persona, mode))
     elif args.persona:
         parser.error("Choose a route for the persona.")
     else:

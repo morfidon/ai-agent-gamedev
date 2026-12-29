@@ -326,6 +326,20 @@ Choose a perspective for a playtest. Use it to plan questions for real players.
 
 [↑ All areas](#individual-agents)
 
+## What will I get back?
+
+A ranked list of findings with exact evidence, numbered steps to investigate or fix each problem, regression risks and a test that can prove the fix wrong. A factual question gets a direct answer. If evidence is missing, the reviewer explains what to check next.
+
+**How sure are we about the bug? How sure are we about the fix?** A complete trace can establish that a transfer loses cargo while the proposed fix remains untested. The two percentages count [evidence checks](PROTOCOL.md#confidence-scoring), not statistical odds. See a [worked report](examples/scored-review.md).
+
+| Mode | What to expect |
+| --- | --- |
+| Quick | Up to three findings from the highest-risk slice |
+| Standard (default) | Every supported finding in the agreed scope |
+| Deep | Standard plus history, dependencies, alternatives and a coverage ledger |
+
+Name the mode in your prompt or append `--mode deep` or `--mode quick` to an agent or workflow command.
+
 ## Assemble a brief locally
 
 **Optional.** You can use every Markdown file directly. If you prefer a single block of instructions, run this from the toolkit root with Python 3.9+.
@@ -340,7 +354,7 @@ Use the linked filename without `.md` as the ID. For a workflow, omit the agent 
 
 ```sh
 python3 review.py
-python3 review.py playtest --persona returning-player
+python3 review.py playtest --persona returning-player --mode deep
 python3 review.py --check
 ```
 
