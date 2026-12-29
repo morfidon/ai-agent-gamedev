@@ -8,7 +8,8 @@ class PerformanceTests(unittest.TestCase):
     def test_scoped_prompts(self):
         for key, path in review.agent_index().items():
             scope = path.split("/")[1]
-            applies = scope.startswith(("11-", "14-", "15-", "16-", "17-", "18-", "19-", "20-"))
+            applies = scope.startswith(("11-", "14-", "15-", "16-", "17-", "18-", "19-", "20-", "32-"))
+            applies |= key in {"save-performance", "mod-performance"}
             applies |= scope == "hardware" or key == "visual-performance-tradeoff"
             with self.subTest(key=key):
                 for text in (review.read(path), review.single_agent(key)):

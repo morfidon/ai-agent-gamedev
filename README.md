@@ -1,8 +1,8 @@
 ![AI Agent GameDev — Read-only game review toolkit](docs/assets/banner.svg)
 
 <p align="center">
-  <a href="#individual-agents"><strong>201 agents</strong></a> &nbsp; · &nbsp;
-  <a href="#choose-a-workflow"><strong>29 workflows</strong></a> &nbsp; · &nbsp;
+  <a href="#individual-agents"><strong>305 agents</strong></a> &nbsp; · &nbsp;
+  <a href="#choose-a-workflow"><strong>42 workflows</strong></a> &nbsp; · &nbsp;
   <a href="#player-profiles"><strong>10 player profiles</strong></a> &nbsp; · &nbsp;
   <a href="#assemble-a-brief-locally">CLI setup</a> &nbsp; · &nbsp;
   <a href="#try-it-without-a-game">Examples</a>
@@ -50,6 +50,24 @@ This prints the review instructions. Your assistant inspects the game. **Quick W
 
 [Let the assistant pick a review](START.md) · [Continue a previous audit](workflows/persistent.md)
 
+### Find a bug by symptom
+
+| Individual agents | Review the whole group |
+| :--- | :--- |
+| [Animation timing](#animation-sync) | [Does the hit land when I see it?](workflows/animation-sync.md) |
+| [Stale events](#event-lifetime) | [Can an old action affect a new run?](workflows/event-lifetime.md) |
+| [Save files](#save-integrity) | [Will my save survive a restart and an update?](workflows/save-integrity.md) |
+| [Seeds and replay](#determinism) | [Why did the same seed give me a different run?](workflows/determinism.md) |
+| [Rewards and progress](#reward-integrity) | [Can I lose a reward or claim it twice?](workflows/reward-integrity.md) |
+| [Pause and slow motion](#game-clocks) | [What keeps running while the game is paused?](workflows/game-clocks.md) |
+| [Input and controllers](#input-edges) | [What breaks when I use a controller or switch menus quickly?](workflows/input-edges.md) |
+| [UI stress tests](#ui-stress) | [Where does the HUD break across resolutions and languages?](workflows/ui-stress.md) |
+| [Steam and releases](#steam-release) | [What fails offline or when switching from demo to full game?](workflows/steam-release.md) |
+| [Mods and content](#mod-safety) | [What happens when a mod changes or disappears?](workflows/mod-safety.md) |
+| [Regression tests](#game-regressions) | [Which bugs could slip through our current tests?](workflows/game-regressions.md) |
+| [Profiling and benchmarks](#performance-instrumentation) | [What should we measure before optimizing?](workflows/performance-instrumentation.md) |
+| [Lessons from past bugs](#learn-from-history) | [Where else could a bug we fixed still happen?](workflows/learn-from-history.md) |
+
 ## Choose one agent
 
 To check just one thing, copy this prompt and swap in any linked agent below.
@@ -69,6 +87,7 @@ Search with **Ctrl+F** or **⌘F** for a word like `inventory`, `HUD` or `FPS`. 
 | :--- | :--- |
 | <img src="docs/assets/design.svg" alt="" width="24" height="24" align="middle"> **Game design** | [Gameplay completeness](#gameplay-completeness) · [Game feel](#game-feel) · [Progression](#progression) · [Economy](#economy) · [Exploration](#exploration) · [Design](#design) · [Spare tokens](#spare-tokens) |
 | <img src="docs/assets/player.svg" alt="" width="24" height="24" align="middle"> **Player experience** | [Interface](#interface) · [Quality of life](#quality-of-life) · [Co-op](#co-op) · [Animation](#animation) · [Visuals](#visuals) · [Audio playback](#audio-playback) · [Sound design](#sound-design) |
+| **[Bugs and benchmarks](#find-a-bug-by-symptom)** | Saves, input, UI, replay, Steam, mods, profiling and past fixes |
 | **[Asset optimization](#asset-optimization)** | [Textures and resolution](#textures-and-resolution) · [Animation and baking](#animation-and-baking) · [Audio assets](#audio-assets) · [Models and geometry](#models-and-geometry) · [Export and patches](#export-and-patches) · [Quality checks](#quality-checks) |
 | <img src="docs/assets/engineering.svg" alt="" width="24" height="24" align="middle"> **Engineering** | [Hitch prevention](#hitch-prevention) · [Godot quick wins](#godot-quick-wins) · [Unnecessary work](#unnecessary-work) · [Performance review](#performance-review) · [Performance](#performance) · [Behavior-preserving optimization](#behavior-preserving-optimization) · [Memory and residency](#memory-and-residency) · [Hardware](#hardware) · [Release QA](#release-qa) · [Implementation](#implementation) · [Commit history](#commit-history) |
 | <img src="docs/assets/research.svg" alt="" width="24" height="24" align="middle"> **Research and publishing** | [Game knowledge](#game-knowledge) · [Historical research](#historical-research) · [Competitors](#competitors) · [Steam and content](#steam-and-content) |
@@ -278,6 +297,227 @@ Search with **Ctrl+F** or **⌘F** for a word like `inventory`, `HUD` or `FPS`. 
 | Your question | Agent |
 | :--- | :--- |
 | Did the smaller build lose anything players can see or hear? | **[Asset Quality Preservation](agents/20-asset-optimization/asset-quality-preservation.md)** |
+
+<a id="animation-sync"></a>
+
+### Animation timing
+
+[Run this group](workflows/animation-sync.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Why does the explosion happen before I reach the wall? | **[Visual Logic Desynchronization](agents/21-animation-sync/visual-logic-desynchronization.md)** |
+| Can a skipped frame swallow an event? | **[Animation Event Timing](agents/21-animation-sync/animation-event-timing.md)** |
+| Does the sound match the exact frame of contact? | **[Impact Frame](agents/21-animation-sync/impact-frame.md)** |
+| Why does a successful click feel ignored? | **[Delayed Feedback](agents/21-animation-sync/delayed-feedback.md)** |
+| What happens if I dash halfway through a reload? | **[Animation Interruption](agents/21-animation-sync/animation-interruption.md)** |
+| Can a character look frozen after thawing? | **[Visual State Transitions](agents/21-animation-sync/visual-state-transitions.md)** |
+
+<a id="event-lifetime"></a>
+
+### Stale events
+
+[Run this group](workflows/event-lifetime.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Can damage from the last run hit me after restart? | **[Stale Callback Hunter](agents/22-event-lifetime/stale-callback-hunter.md)** |
+| Which timers keep ticking after I leave? | **[Orphan Timer](agents/22-event-lifetime/orphan-timer.md)** |
+| Can a finished tween overwrite a newer animation? | **[Tween Lifetime](agents/22-event-lifetime/tween-lifetime.md)** |
+| Can two levels receive the same event? | **[Scene Transition Safety](agents/22-event-lifetime/scene-transition-safety.md)** |
+| What if the target disappears before the end of the frame? | **[Deferred Action](agents/22-event-lifetime/deferred-action.md)** |
+| Can a late result replace my current selection? | **[Async Result Ownership](agents/22-event-lifetime/async-result-ownership.md)** |
+| Does a reused enemy inherit an old debuff? | **[Object Pool Reset](agents/22-event-lifetime/object-pool-reset.md)** |
+| Why does reopening a menu multiply callbacks? | **[Event Subscription Lifecycle](agents/22-event-lifetime/event-subscription-lifecycle.md)** |
+
+<a id="save-integrity"></a>
+
+### Save files
+
+[Run this group](workflows/save-integrity.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Why is an ability still on cooldown after restarting? | **[Save Contamination](agents/23-save-integrity/save-contamination.md)** |
+| Why does my save keep growing in an empty level? | **[Save Bloat](agents/23-save-integrity/save-bloat.md)** |
+| Can a balance patch leave old stats in my save? | **[Derived Data Persistence](agents/23-save-integrity/derived-data-persistence.md)** |
+| Does upgrading twice grant the same item again? | **[Save Version Migration](agents/23-save-integrity/save-version-migration.md)** |
+| What if the game closes halfway through saving? | **[Interrupted Save](agents/23-save-integrity/interrupted-save.md)** |
+| Can a broken autosave replace my last good backup? | **[Save Recovery](agents/23-save-integrity/save-recovery.md)** |
+| Why do two saves of the same state differ? | **[Save Determinism](agents/23-save-integrity/save-determinism.md)** |
+| Does autosave cause the spike every minute? | **[Save Performance](agents/23-save-integrity/save-performance.md)** |
+| Which old saves do we actually test? | **[Save Compatibility Matrix](agents/23-save-integrity/save-compatibility-matrix.md)** |
+
+<a id="determinism"></a>
+
+### Seeds and replay
+
+[Run this group](workflows/determinism.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Did an optimization change the next loot roll? | **[RNG Consumption](agents/24-determinism/rng-consumption.md)** |
+| Can more particles change my loot? | **[RNG Stream Isolation](agents/24-determinism/rng-stream-isolation.md)** |
+| Is the seed enough to recreate this map? | **[Seed Reproducibility](agents/24-determinism/seed-reproducibility.md)** |
+| Does loading objects in a different order change who wins? | **[Iteration Order](agents/24-determinism/iteration-order.md)** |
+| When do tiny position differences affect gameplay? | **[Floating Point Drift](agents/24-determinism/floating-point-drift.md)** |
+| Does rendering faster change simulation results? | **[Simulation Determinism](agents/24-determinism/simulation-determinism.md)** |
+| Does reloading change what happens next? | **[Save Resume Determinism](agents/24-determinism/save-resume-determinism.md)** |
+| Where do two peers first disagree? | **[Multiplayer Determinism](agents/24-determinism/multiplayer-determinism.md)** |
+
+<a id="reward-integrity"></a>
+
+### Rewards and progress
+
+[Run this group](workflows/reward-integrity.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Can reconnecting pay the same reward twice? | **[Double Reward Hunter](agents/25-reward-integrity/double-reward-hunter.md)** |
+| Can a full inventory eat my reward? | **[Missing Reward Hunter](agents/25-reward-integrity/missing-reward-hunter.md)** |
+| Can a crash leave payment taken without the item? | **[Reward Transaction Integrity](agents/25-reward-integrity/reward-transaction-integrity.md)** |
+| Does the final kill count if the level closes immediately? | **[Achievement Tracking](agents/25-reward-integrity/achievement-tracking.md)** |
+| Can one action advance a quest twice? | **[Progress Counter](agents/25-reward-integrity/progress-counter.md)** |
+| Do three wins today count as three different days? | **[Daily Weekly Reset](agents/25-reward-integrity/daily-weekly-reset.md)** |
+| Does offline progress get credited again on restart? | **[Offline Progress](agents/25-reward-integrity/offline-progress.md)** |
+| Why did the popup show more than I received? | **[Reward Presentation](agents/25-reward-integrity/reward-presentation.md)** |
+
+<a id="game-clocks"></a>
+
+### Pause and slow motion
+
+[Run this group](workflows/game-clocks.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Can enemies still hurt me in the pause menu? | **[Pause Integrity](agents/26-game-clocks/pause-integrity.md)** |
+| Does slow motion affect both attack and cooldown? | **[Time Scale Consistency](agents/26-game-clocks/time-scale-consistency.md)** |
+| Does pausing extend a real-world deadline? | **[Real Time vs Game Time](agents/26-game-clocks/real-time-vs-game-time.md)** |
+| Can a short timer skip pulses on a slow frame? | **[Timer Precision](agents/26-game-clocks/timer-precision.md)** |
+| Does movement change at 30 and 144 FPS? | **[Delta Time Independence](agents/26-game-clocks/delta-time-independence.md)** |
+| Does production slowly fall behind over an hour? | **[Time Accumulation](agents/26-game-clocks/time-accumulation.md)** |
+| Can overlapping hits leave the game in slow motion? | **[Hit Stop Consistency](agents/26-game-clocks/hit-stop-consistency.md)** |
+| Does returning from sleep advance the whole world at once? | **[Resume Spike](agents/26-game-clocks/resume-spike.md)** |
+
+<a id="input-edges"></a>
+
+### Input and controllers
+
+[Run this group](workflows/input-edges.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Does closing a menu also fire my weapon? | **[Input Bleeding](agents/27-input-edges/input-bleeding.md)** |
+| Why does one press move two rows? | **[Double Input](agents/27-input-edges/double-input.md)** |
+| Why does Back take me to the first item? | **[Focus Restoration](agents/27-input-edges/focus-restoration.md)** |
+| Why do controller hints keep flickering? | **[Input Device Switching](agents/27-input-edges/input-device-switching.md)** |
+| Can an unplugged controller leave movement stuck? | **[Controller Disconnect](agents/27-input-edges/controller-disconnect.md)** |
+| Does holding confirm skip the next dialog? | **[Held Input Transition](agents/27-input-edges/held-input-transition.md)** |
+| Can Backspace delete something behind a text box? | **[Modal Input Isolation](agents/27-input-edges/modal-input-isolation.md)** |
+| Does refresh select the wrong copy of an item? | **[Dynamic List Focus](agents/27-input-edges/dynamic-list-focus.md)** |
+| Can refresh turn Subscribe into Unsubscribe under my finger? | **[Destructive Action Focus](agents/27-input-edges/destructive-action-focus.md)** |
+| Can rebinding leave me unable to exit settings? | **[Input Remapping Integrity](agents/27-input-edges/input-remapping-integrity.md)** |
+
+<a id="ui-stress"></a>
+
+### UI stress tests
+
+[Run this group](workflows/ui-stress.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Why does one HUD element grow twice as fast? | **[Double Scaling Hunter](agents/28-ui-stress/double-scaling-hunter.md)** |
+| Can I still reach Apply at maximum UI scale? | **[Extreme UI Scale](agents/28-ui-stress/extreme-ui-scale.md)** |
+| Which translations push buttons off screen? | **[Long Text Stress](agents/28-ui-stress/long-text-stress.md)** |
+| What happens when 999 becomes 1,000? | **[Dynamic Value Overflow](agents/28-ui-stress/dynamic-value-overflow.md)** |
+| Which characters turn into squares in the shipped build? | **[Font Fallback](agents/28-ui-stress/font-fallback.md)** |
+| Why do buttons jump when previews load? | **[Layout Stability](agents/28-ui-stress/layout-stability.md)** |
+| Can a display cutout hide a critical control? | **[Safe Area](agents/28-ui-stress/safe-area.md)** |
+| Can two valid overlays hide the same prompt? | **[UI State Combination](agents/28-ui-stress/ui-state-combination.md)** |
+| Which screen combinations have we never checked? | **[Screenshot Matrix](agents/28-ui-stress/screenshot-matrix.md)** |
+
+<a id="steam-release"></a>
+
+### Steam and releases
+
+[Run this group](workflows/steam-release.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Can an older cloud save overwrite newer local progress? | **[Steam Cloud Conflict](agents/29-steam-release/steam-cloud-conflict.md)** |
+| Can I start a run without Steam connectivity? | **[Offline Steam](agents/29-steam-release/offline-steam.md)** |
+| Do offline unlocks sync after reconnect? | **[Steam Achievement Sync](agents/29-steam-release/steam-achievement-sync.md)** |
+| Can an older upload replace my best score? | **[Leaderboard Reliability](agents/29-steam-release/leaderboard-reliability.md)** |
+| Does a failed Steam startup crash the menu? | **[Steam Initialization Failure](agents/29-steam-release/steam-initialization-failure.md)** |
+| Can a demo continue into locked content? | **[Demo vs Full Game](agents/29-steam-release/demo-vs-full-game.md)** |
+| Will importing the demo erase my full-game slot? | **[Demo Save Transfer](agents/29-steam-release/demo-save-transfer.md)** |
+| Are debug shortcuts active in the public build? | **[Release Configuration](agents/29-steam-release/release-configuration.md)** |
+| What does the player see when a service is unavailable? | **[Platform Feature Fallback](agents/29-steam-release/platform-feature-fallback.md)** |
+| Did the demo and full build ship different balance data? | **[Build Variant Consistency](agents/29-steam-release/build-variant-consistency.md)** |
+
+<a id="mod-safety"></a>
+
+### Mods and content
+
+[Run this group](workflows/mod-safety.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Does an older mod still load after an update? | **[Mod Compatibility](agents/30-mod-safety/mod-compatibility.md)** |
+| Does a missing dependency break unrelated content? | **[Mod Dependency](agents/30-mod-safety/mod-dependency.md)** |
+| Who wins when two mods override the same item? | **[Mod Conflict](agents/30-mod-safety/mod-conflict.md)** |
+| Will resaving without a mod destroy its items? | **[Missing Mod Recovery](agents/30-mod-safety/missing-mod-recovery.md)** |
+| Can disabling one mod change another save slot? | **[Mod State Isolation](agents/30-mod-safety/mod-state-isolation.md)** |
+| Can a new item silently replace an old ID? | **[Content Registry](agents/30-mod-safety/content-registry.md)** |
+| Which extension makes every tick slower? | **[Mod Performance](agents/30-mod-safety/mod-performance.md)** |
+| Does reloading leave duplicate recipes or listeners? | **[Hot Reload Integrity](agents/30-mod-safety/hot-reload-integrity.md)** |
+
+<a id="game-regressions"></a>
+
+### Regression tests
+
+[Run this group](workflows/game-regressions.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| How do I turn this bug into a test that actually fails? | **[Regression Test Generator](agents/31-game-regressions/regression-test-generator.md)** |
+| Would our current tests catch the old bug? | **[Historical Bug Replay](agents/31-game-regressions/historical-bug-replay.md)** |
+| Which exact number breaks the rule? | **[Boundary Condition Generator](agents/31-game-regressions/boundary-condition-generator.md)** |
+| Which features break only when used together? | **[State Combination Explorer](agents/31-game-regressions/state-combination-explorer.md)** |
+| What if I click twice before the response arrives? | **[Rapid Action Stress](agents/31-game-regressions/rapid-action-stress.md)** |
+| What breaks after hundreds of runs? | **[Long Session Simulation](agents/31-game-regressions/long-session-simulation.md)** |
+| Which sequence of ordinary actions breaks a save? | **[Save Load Fuzzer](agents/31-game-regressions/save-load-fuzzer.md)** |
+| Why does this test only fail in the full suite? | **[Test Fixture Isolation](agents/31-game-regressions/test-fixture-isolation.md)** |
+| Is that screenshot difference a real UI regression? | **[Screenshot Regression](agents/31-game-regressions/screenshot-regression.md)** |
+| Would this test pass even if the feature stopped working? | **[Test Coverage Illusion](agents/31-game-regressions/test-coverage-illusion.md)** |
+
+<a id="performance-instrumentation"></a>
+
+### Profiling and benchmarks
+
+[Run this group](workflows/performance-instrumentation.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Where should I put the first profiler marker? | **[Profiling Opportunity](agents/32-performance-instrumentation/profiling-opportunity.md)** |
+| Why does the same system cost more in some runs? | **[Missing Performance Counters](agents/32-performance-instrumentation/missing-performance-counters.md)** |
+| Does the benchmark reproduce the actual slowdown? | **[Benchmark Scenario Designer](agents/32-performance-instrumentation/benchmark-scenario-designer.md)** |
+| How much variation is normal on this machine? | **[Performance Baseline](agents/32-performance-instrumentation/performance-baseline.md)** |
+| Is profiling itself causing the hitch? | **[Measurement Overhead](agents/32-performance-instrumentation/measurement-overhead.md)** |
+| Which job actually held up the slow frame? | **[Frame Spike Attribution](agents/32-performance-instrumentation/frame-spike-attribution.md)** |
+| Which change first made this scene slower? | **[Performance Regression Tracking](agents/32-performance-instrumentation/performance-regression-tracking.md)** |
+| Did the faster version simply do less work? | **[Measurement Parity](agents/32-performance-instrumentation/measurement-parity.md)** |
+
+<a id="learn-from-history"></a>
+
+### Lessons from past bugs
+
+[Run this group](workflows/learn-from-history.md) · [↑ All areas](#individual-agents)
+
+| Your question | Agent |
+| :--- | :--- |
+| Did we fix the bug in one place and miss another? | **[Historical Bug Pattern Miner](agents/33-learn-from-history/historical-bug-pattern-miner.md)** |
+| Could a bug from my last game happen here too? | **[Cross Project Lessons](agents/33-learn-from-history/cross-project-lessons.md)** |
 
 ### Engineering
 

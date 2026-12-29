@@ -159,6 +159,149 @@
 - [Patch Size Optimization](agents/20-asset-optimization/patch-size-optimization.md) — Why does changing one icon trigger a huge update?
 - [Asset Quality Preservation](agents/20-asset-optimization/asset-quality-preservation.md) — Did the smaller build lose anything players can see or hear?
 
+## Animation timing
+
+- [Visual Logic Desynchronization](agents/21-animation-sync/visual-logic-desynchronization.md) — Why does the explosion happen before I reach the wall?
+- [Animation Event Timing](agents/21-animation-sync/animation-event-timing.md) — Can a skipped frame swallow an event?
+- [Impact Frame](agents/21-animation-sync/impact-frame.md) — Does the sound match the exact frame of contact?
+- [Delayed Feedback](agents/21-animation-sync/delayed-feedback.md) — Why does a successful click feel ignored?
+- [Animation Interruption](agents/21-animation-sync/animation-interruption.md) — What happens if I dash halfway through a reload?
+- [Visual State Transitions](agents/21-animation-sync/visual-state-transitions.md) — Can a character look frozen after thawing?
+
+## Stale events
+
+- [Stale Callback Hunter](agents/22-event-lifetime/stale-callback-hunter.md) — Can damage from the last run hit me after restart?
+- [Orphan Timer](agents/22-event-lifetime/orphan-timer.md) — Which timers keep ticking after I leave?
+- [Tween Lifetime](agents/22-event-lifetime/tween-lifetime.md) — Can a finished tween overwrite a newer animation?
+- [Scene Transition Safety](agents/22-event-lifetime/scene-transition-safety.md) — Can two levels receive the same event?
+- [Deferred Action](agents/22-event-lifetime/deferred-action.md) — What if the target disappears before the end of the frame?
+- [Async Result Ownership](agents/22-event-lifetime/async-result-ownership.md) — Can a late result replace my current selection?
+- [Object Pool Reset](agents/22-event-lifetime/object-pool-reset.md) — Does a reused enemy inherit an old debuff?
+- [Event Subscription Lifecycle](agents/22-event-lifetime/event-subscription-lifecycle.md) — Why does reopening a menu multiply callbacks?
+
+## Save files
+
+- [Save Contamination](agents/23-save-integrity/save-contamination.md) — Why is an ability still on cooldown after restarting?
+- [Save Bloat](agents/23-save-integrity/save-bloat.md) — Why does my save keep growing in an empty level?
+- [Derived Data Persistence](agents/23-save-integrity/derived-data-persistence.md) — Can a balance patch leave old stats in my save?
+- [Save Version Migration](agents/23-save-integrity/save-version-migration.md) — Does upgrading twice grant the same item again?
+- [Interrupted Save](agents/23-save-integrity/interrupted-save.md) — What if the game closes halfway through saving?
+- [Save Recovery](agents/23-save-integrity/save-recovery.md) — Can a broken autosave replace my last good backup?
+- [Save Determinism](agents/23-save-integrity/save-determinism.md) — Why do two saves of the same state differ?
+- [Save Performance](agents/23-save-integrity/save-performance.md) — Does autosave cause the spike every minute?
+- [Save Compatibility Matrix](agents/23-save-integrity/save-compatibility-matrix.md) — Which old saves do we actually test?
+
+## Seeds and replay
+
+- [RNG Consumption](agents/24-determinism/rng-consumption.md) — Did an optimization change the next loot roll?
+- [RNG Stream Isolation](agents/24-determinism/rng-stream-isolation.md) — Can more particles change my loot?
+- [Seed Reproducibility](agents/24-determinism/seed-reproducibility.md) — Is the seed enough to recreate this map?
+- [Iteration Order](agents/24-determinism/iteration-order.md) — Does loading objects in a different order change who wins?
+- [Floating Point Drift](agents/24-determinism/floating-point-drift.md) — When do tiny position differences affect gameplay?
+- [Simulation Determinism](agents/24-determinism/simulation-determinism.md) — Does rendering faster change simulation results?
+- [Save Resume Determinism](agents/24-determinism/save-resume-determinism.md) — Does reloading change what happens next?
+- [Multiplayer Determinism](agents/24-determinism/multiplayer-determinism.md) — Where do two peers first disagree?
+
+## Rewards and progress
+
+- [Double Reward Hunter](agents/25-reward-integrity/double-reward-hunter.md) — Can reconnecting pay the same reward twice?
+- [Missing Reward Hunter](agents/25-reward-integrity/missing-reward-hunter.md) — Can a full inventory eat my reward?
+- [Reward Transaction Integrity](agents/25-reward-integrity/reward-transaction-integrity.md) — Can a crash leave payment taken without the item?
+- [Achievement Tracking](agents/25-reward-integrity/achievement-tracking.md) — Does the final kill count if the level closes immediately?
+- [Progress Counter](agents/25-reward-integrity/progress-counter.md) — Can one action advance a quest twice?
+- [Daily Weekly Reset](agents/25-reward-integrity/daily-weekly-reset.md) — Do three wins today count as three different days?
+- [Offline Progress](agents/25-reward-integrity/offline-progress.md) — Does offline progress get credited again on restart?
+- [Reward Presentation](agents/25-reward-integrity/reward-presentation.md) — Why did the popup show more than I received?
+
+## Pause and slow motion
+
+- [Pause Integrity](agents/26-game-clocks/pause-integrity.md) — Can enemies still hurt me in the pause menu?
+- [Time Scale Consistency](agents/26-game-clocks/time-scale-consistency.md) — Does slow motion affect both attack and cooldown?
+- [Real Time vs Game Time](agents/26-game-clocks/real-time-vs-game-time.md) — Does pausing extend a real-world deadline?
+- [Timer Precision](agents/26-game-clocks/timer-precision.md) — Can a short timer skip pulses on a slow frame?
+- [Delta Time Independence](agents/26-game-clocks/delta-time-independence.md) — Does movement change at 30 and 144 FPS?
+- [Time Accumulation](agents/26-game-clocks/time-accumulation.md) — Does production slowly fall behind over an hour?
+- [Hit Stop Consistency](agents/26-game-clocks/hit-stop-consistency.md) — Can overlapping hits leave the game in slow motion?
+- [Resume Spike](agents/26-game-clocks/resume-spike.md) — Does returning from sleep advance the whole world at once?
+
+## Input and controllers
+
+- [Input Bleeding](agents/27-input-edges/input-bleeding.md) — Does closing a menu also fire my weapon?
+- [Double Input](agents/27-input-edges/double-input.md) — Why does one press move two rows?
+- [Focus Restoration](agents/27-input-edges/focus-restoration.md) — Why does Back take me to the first item?
+- [Input Device Switching](agents/27-input-edges/input-device-switching.md) — Why do controller hints keep flickering?
+- [Controller Disconnect](agents/27-input-edges/controller-disconnect.md) — Can an unplugged controller leave movement stuck?
+- [Held Input Transition](agents/27-input-edges/held-input-transition.md) — Does holding confirm skip the next dialog?
+- [Modal Input Isolation](agents/27-input-edges/modal-input-isolation.md) — Can Backspace delete something behind a text box?
+- [Dynamic List Focus](agents/27-input-edges/dynamic-list-focus.md) — Does refresh select the wrong copy of an item?
+- [Destructive Action Focus](agents/27-input-edges/destructive-action-focus.md) — Can refresh turn Subscribe into Unsubscribe under my finger?
+- [Input Remapping Integrity](agents/27-input-edges/input-remapping-integrity.md) — Can rebinding leave me unable to exit settings?
+
+## UI stress tests
+
+- [Double Scaling Hunter](agents/28-ui-stress/double-scaling-hunter.md) — Why does one HUD element grow twice as fast?
+- [Extreme UI Scale](agents/28-ui-stress/extreme-ui-scale.md) — Can I still reach Apply at maximum UI scale?
+- [Long Text Stress](agents/28-ui-stress/long-text-stress.md) — Which translations push buttons off screen?
+- [Dynamic Value Overflow](agents/28-ui-stress/dynamic-value-overflow.md) — What happens when 999 becomes 1,000?
+- [Font Fallback](agents/28-ui-stress/font-fallback.md) — Which characters turn into squares in the shipped build?
+- [Layout Stability](agents/28-ui-stress/layout-stability.md) — Why do buttons jump when previews load?
+- [Safe Area](agents/28-ui-stress/safe-area.md) — Can a display cutout hide a critical control?
+- [UI State Combination](agents/28-ui-stress/ui-state-combination.md) — Can two valid overlays hide the same prompt?
+- [Screenshot Matrix](agents/28-ui-stress/screenshot-matrix.md) — Which screen combinations have we never checked?
+
+## Steam and releases
+
+- [Steam Cloud Conflict](agents/29-steam-release/steam-cloud-conflict.md) — Can an older cloud save overwrite newer local progress?
+- [Offline Steam](agents/29-steam-release/offline-steam.md) — Can I start a run without Steam connectivity?
+- [Steam Achievement Sync](agents/29-steam-release/steam-achievement-sync.md) — Do offline unlocks sync after reconnect?
+- [Leaderboard Reliability](agents/29-steam-release/leaderboard-reliability.md) — Can an older upload replace my best score?
+- [Steam Initialization Failure](agents/29-steam-release/steam-initialization-failure.md) — Does a failed Steam startup crash the menu?
+- [Demo vs Full Game](agents/29-steam-release/demo-vs-full-game.md) — Can a demo continue into locked content?
+- [Demo Save Transfer](agents/29-steam-release/demo-save-transfer.md) — Will importing the demo erase my full-game slot?
+- [Release Configuration](agents/29-steam-release/release-configuration.md) — Are debug shortcuts active in the public build?
+- [Platform Feature Fallback](agents/29-steam-release/platform-feature-fallback.md) — What does the player see when a service is unavailable?
+- [Build Variant Consistency](agents/29-steam-release/build-variant-consistency.md) — Did the demo and full build ship different balance data?
+
+## Mods and content
+
+- [Mod Compatibility](agents/30-mod-safety/mod-compatibility.md) — Does an older mod still load after an update?
+- [Mod Dependency](agents/30-mod-safety/mod-dependency.md) — Does a missing dependency break unrelated content?
+- [Mod Conflict](agents/30-mod-safety/mod-conflict.md) — Who wins when two mods override the same item?
+- [Missing Mod Recovery](agents/30-mod-safety/missing-mod-recovery.md) — Will resaving without a mod destroy its items?
+- [Mod State Isolation](agents/30-mod-safety/mod-state-isolation.md) — Can disabling one mod change another save slot?
+- [Content Registry](agents/30-mod-safety/content-registry.md) — Can a new item silently replace an old ID?
+- [Mod Performance](agents/30-mod-safety/mod-performance.md) — Which extension makes every tick slower?
+- [Hot Reload Integrity](agents/30-mod-safety/hot-reload-integrity.md) — Does reloading leave duplicate recipes or listeners?
+
+## Regression tests
+
+- [Regression Test Generator](agents/31-game-regressions/regression-test-generator.md) — How do I turn this bug into a test that actually fails?
+- [Historical Bug Replay](agents/31-game-regressions/historical-bug-replay.md) — Would our current tests catch the old bug?
+- [Boundary Condition Generator](agents/31-game-regressions/boundary-condition-generator.md) — Which exact number breaks the rule?
+- [State Combination Explorer](agents/31-game-regressions/state-combination-explorer.md) — Which features break only when used together?
+- [Rapid Action Stress](agents/31-game-regressions/rapid-action-stress.md) — What if I click twice before the response arrives?
+- [Long Session Simulation](agents/31-game-regressions/long-session-simulation.md) — What breaks after hundreds of runs?
+- [Save Load Fuzzer](agents/31-game-regressions/save-load-fuzzer.md) — Which sequence of ordinary actions breaks a save?
+- [Test Fixture Isolation](agents/31-game-regressions/test-fixture-isolation.md) — Why does this test only fail in the full suite?
+- [Screenshot Regression](agents/31-game-regressions/screenshot-regression.md) — Is that screenshot difference a real UI regression?
+- [Test Coverage Illusion](agents/31-game-regressions/test-coverage-illusion.md) — Would this test pass even if the feature stopped working?
+
+## Profiling and benchmarks
+
+- [Profiling Opportunity](agents/32-performance-instrumentation/profiling-opportunity.md) — Where should I put the first profiler marker?
+- [Missing Performance Counters](agents/32-performance-instrumentation/missing-performance-counters.md) — Why does the same system cost more in some runs?
+- [Benchmark Scenario Designer](agents/32-performance-instrumentation/benchmark-scenario-designer.md) — Does the benchmark reproduce the actual slowdown?
+- [Performance Baseline](agents/32-performance-instrumentation/performance-baseline.md) — How much variation is normal on this machine?
+- [Measurement Overhead](agents/32-performance-instrumentation/measurement-overhead.md) — Is profiling itself causing the hitch?
+- [Frame Spike Attribution](agents/32-performance-instrumentation/frame-spike-attribution.md) — Which job actually held up the slow frame?
+- [Performance Regression Tracking](agents/32-performance-instrumentation/performance-regression-tracking.md) — Which change first made this scene slower?
+- [Measurement Parity](agents/32-performance-instrumentation/measurement-parity.md) — Did the faster version simply do less work?
+
+## Lessons from past bugs
+
+- [Historical Bug Pattern Miner](agents/33-learn-from-history/historical-bug-pattern-miner.md) — Did we fix the bug in one place and miss another?
+- [Cross Project Lessons](agents/33-learn-from-history/cross-project-lessons.md) — Could a bug from my last game happen here too?
+
 ## Performance
 
 - [Simulation Scaling](agents/11-performance/simulation-scaling.md) — Which work grows fastest as the world expands?

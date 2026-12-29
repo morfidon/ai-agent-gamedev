@@ -425,5 +425,174 @@
       "agents/20-asset-optimization/skeleton-optimization.md",
       "agents/20-asset-optimization/asset-quality-preservation.md"
     ]
+  },
+  "animation-sync": {
+    "title": "Does the hit land when I see it?",
+    "steps": [
+      "agents/21-animation-sync/visual-logic-desynchronization.md",
+      "agents/21-animation-sync/animation-event-timing.md",
+      "agents/21-animation-sync/impact-frame.md",
+      "agents/21-animation-sync/delayed-feedback.md",
+      "agents/21-animation-sync/animation-interruption.md",
+      "agents/21-animation-sync/visual-state-transitions.md"
+    ]
+  },
+  "event-lifetime": {
+    "title": "Can an old action affect a new run?",
+    "steps": [
+      "agents/22-event-lifetime/stale-callback-hunter.md",
+      "agents/22-event-lifetime/orphan-timer.md",
+      "agents/22-event-lifetime/tween-lifetime.md",
+      "agents/22-event-lifetime/scene-transition-safety.md",
+      "agents/22-event-lifetime/deferred-action.md",
+      "agents/22-event-lifetime/async-result-ownership.md",
+      "agents/22-event-lifetime/object-pool-reset.md",
+      "agents/22-event-lifetime/event-subscription-lifecycle.md"
+    ]
+  },
+  "save-integrity": {
+    "title": "Will my save survive a restart and an update?",
+    "steps": [
+      "agents/23-save-integrity/save-contamination.md",
+      "agents/23-save-integrity/save-bloat.md",
+      "agents/23-save-integrity/derived-data-persistence.md",
+      "agents/23-save-integrity/save-version-migration.md",
+      "agents/23-save-integrity/interrupted-save.md",
+      "agents/23-save-integrity/save-recovery.md",
+      "agents/23-save-integrity/save-determinism.md",
+      "agents/23-save-integrity/save-performance.md",
+      "agents/23-save-integrity/save-compatibility-matrix.md"
+    ]
+  },
+  "determinism": {
+    "title": "Why did the same seed give me a different run?",
+    "steps": [
+      "agents/24-determinism/rng-consumption.md",
+      "agents/24-determinism/rng-stream-isolation.md",
+      "agents/24-determinism/seed-reproducibility.md",
+      "agents/24-determinism/iteration-order.md",
+      "agents/24-determinism/floating-point-drift.md",
+      "agents/24-determinism/simulation-determinism.md",
+      "agents/24-determinism/save-resume-determinism.md",
+      "agents/24-determinism/multiplayer-determinism.md"
+    ]
+  },
+  "reward-integrity": {
+    "title": "Can I lose a reward or claim it twice?",
+    "steps": [
+      "agents/25-reward-integrity/double-reward-hunter.md",
+      "agents/25-reward-integrity/missing-reward-hunter.md",
+      "agents/25-reward-integrity/reward-transaction-integrity.md",
+      "agents/25-reward-integrity/achievement-tracking.md",
+      "agents/25-reward-integrity/progress-counter.md",
+      "agents/25-reward-integrity/daily-weekly-reset.md",
+      "agents/25-reward-integrity/offline-progress.md",
+      "agents/25-reward-integrity/reward-presentation.md"
+    ]
+  },
+  "game-clocks": {
+    "title": "What keeps running while the game is paused?",
+    "steps": [
+      "agents/26-game-clocks/pause-integrity.md",
+      "agents/26-game-clocks/time-scale-consistency.md",
+      "agents/26-game-clocks/real-time-vs-game-time.md",
+      "agents/26-game-clocks/timer-precision.md",
+      "agents/26-game-clocks/delta-time-independence.md",
+      "agents/26-game-clocks/time-accumulation.md",
+      "agents/26-game-clocks/hit-stop-consistency.md",
+      "agents/26-game-clocks/resume-spike.md"
+    ]
+  },
+  "input-edges": {
+    "title": "What breaks when I use a controller or switch menus quickly?",
+    "steps": [
+      "agents/27-input-edges/input-bleeding.md",
+      "agents/27-input-edges/double-input.md",
+      "agents/27-input-edges/focus-restoration.md",
+      "agents/27-input-edges/input-device-switching.md",
+      "agents/27-input-edges/controller-disconnect.md",
+      "agents/27-input-edges/held-input-transition.md",
+      "agents/27-input-edges/modal-input-isolation.md",
+      "agents/27-input-edges/dynamic-list-focus.md",
+      "agents/27-input-edges/destructive-action-focus.md",
+      "agents/27-input-edges/input-remapping-integrity.md"
+    ]
+  },
+  "ui-stress": {
+    "title": "Where does the HUD break across resolutions and languages?",
+    "steps": [
+      "agents/28-ui-stress/double-scaling-hunter.md",
+      "agents/28-ui-stress/extreme-ui-scale.md",
+      "agents/28-ui-stress/long-text-stress.md",
+      "agents/28-ui-stress/dynamic-value-overflow.md",
+      "agents/28-ui-stress/font-fallback.md",
+      "agents/28-ui-stress/layout-stability.md",
+      "agents/28-ui-stress/safe-area.md",
+      "agents/28-ui-stress/ui-state-combination.md",
+      "agents/28-ui-stress/screenshot-matrix.md"
+    ]
+  },
+  "steam-release": {
+    "title": "What fails offline or when switching from demo to full game?",
+    "steps": [
+      "agents/29-steam-release/steam-cloud-conflict.md",
+      "agents/29-steam-release/offline-steam.md",
+      "agents/29-steam-release/steam-achievement-sync.md",
+      "agents/29-steam-release/leaderboard-reliability.md",
+      "agents/29-steam-release/steam-initialization-failure.md",
+      "agents/29-steam-release/demo-vs-full-game.md",
+      "agents/29-steam-release/demo-save-transfer.md",
+      "agents/29-steam-release/release-configuration.md",
+      "agents/29-steam-release/platform-feature-fallback.md",
+      "agents/29-steam-release/build-variant-consistency.md"
+    ]
+  },
+  "mod-safety": {
+    "title": "What happens when a mod changes or disappears?",
+    "steps": [
+      "agents/30-mod-safety/mod-compatibility.md",
+      "agents/30-mod-safety/mod-dependency.md",
+      "agents/30-mod-safety/mod-conflict.md",
+      "agents/30-mod-safety/missing-mod-recovery.md",
+      "agents/30-mod-safety/mod-state-isolation.md",
+      "agents/30-mod-safety/content-registry.md",
+      "agents/30-mod-safety/mod-performance.md",
+      "agents/30-mod-safety/hot-reload-integrity.md"
+    ]
+  },
+  "game-regressions": {
+    "title": "Which bugs could slip through our current tests?",
+    "steps": [
+      "agents/31-game-regressions/regression-test-generator.md",
+      "agents/31-game-regressions/historical-bug-replay.md",
+      "agents/31-game-regressions/boundary-condition-generator.md",
+      "agents/31-game-regressions/state-combination-explorer.md",
+      "agents/31-game-regressions/rapid-action-stress.md",
+      "agents/31-game-regressions/long-session-simulation.md",
+      "agents/31-game-regressions/save-load-fuzzer.md",
+      "agents/31-game-regressions/test-fixture-isolation.md",
+      "agents/31-game-regressions/screenshot-regression.md",
+      "agents/31-game-regressions/test-coverage-illusion.md"
+    ]
+  },
+  "performance-instrumentation": {
+    "title": "What should we measure before optimizing?",
+    "steps": [
+      "agents/32-performance-instrumentation/profiling-opportunity.md",
+      "agents/32-performance-instrumentation/missing-performance-counters.md",
+      "agents/32-performance-instrumentation/benchmark-scenario-designer.md",
+      "agents/32-performance-instrumentation/performance-baseline.md",
+      "agents/32-performance-instrumentation/measurement-overhead.md",
+      "agents/32-performance-instrumentation/frame-spike-attribution.md",
+      "agents/32-performance-instrumentation/performance-regression-tracking.md",
+      "agents/32-performance-instrumentation/measurement-parity.md"
+    ]
+  },
+  "learn-from-history": {
+    "title": "Where else could a bug we fixed still happen?",
+    "steps": [
+      "agents/33-learn-from-history/historical-bug-pattern-miner.md",
+      "agents/33-learn-from-history/cross-project-lessons.md"
+    ]
   }
 }

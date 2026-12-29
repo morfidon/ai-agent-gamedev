@@ -8,6 +8,19 @@ Use the linked file directly or run [review.py](../review.py) to assemble its in
 - [What is using GPU memory right now?](vram-reduction.md)
 - [What could we prepare before shipping the game?](asset-prebaking.md)
 - [Did we lose quality after compression?](asset-quality-check.md)
+- [Does the hit land when I see it?](animation-sync.md)
+- [Can an old action affect a new run?](event-lifetime.md)
+- [Will my save survive a restart and an update?](save-integrity.md)
+- [Why did the same seed give me a different run?](determinism.md)
+- [Can I lose a reward or claim it twice?](reward-integrity.md)
+- [What keeps running while the game is paused?](game-clocks.md)
+- [What breaks when I use a controller or switch menus quickly?](input-edges.md)
+- [Where does the HUD break across resolutions and languages?](ui-stress.md)
+- [What fails offline or when switching from demo to full game?](steam-release.md)
+- [What happens when a mod changes or disappears?](mod-safety.md)
+- [Which bugs could slip through our current tests?](game-regressions.md)
+- [What should we measure before optimizing?](performance-instrumentation.md)
+- [Where else could a bug we fixed still happen?](learn-from-history.md)
 - [Hitch prevention](hitch-prevention.md) — anticipate player actions and check whole-session frame spikes
 - [Quick Wins](quick-wins.md) — low-risk local improvements only
 - [Measured](measured.md) — experiment plans for changes with uncertain costs

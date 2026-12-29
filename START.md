@@ -9,6 +9,8 @@ Default to Standard. Quick returns at most three supported findings. Standard an
 Select one [workflow](workflows/README.md) by the player's question. Read the linked specialist instructions in order. Apply an optional [player profile](personas/README.md) throughout. Keep one evidence ledger, merge duplicates and return a single answer. A profile describes a test perspective and cannot replace player observations.
 
 - "Find first-use hitches and predictive loading opportunities" → [Hitch prevention](workflows/hitch-prevention.md)
+- "Find similar bugs from old fixes" → [Learn from history](workflows/learn-from-history.md)
+- "Stress a specific system" → [Choose a symptom](README.md#find-a-bug-by-symptom)
 - "Shrink assets and preserve quality" → [Asset optimization](workflows/asset-optimization.md)
 - "Only small, low-risk speedups" → [Quick Wins](workflows/quick-wins.md). Keep this tier even in Deep mode.
 - "Compare costs before changing anything" → [Measured](workflows/measured.md)
