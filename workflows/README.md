@@ -2,6 +2,7 @@
 
 Use the linked file directly or run [review.py](../review.py) to assemble its instructions. Each entry names the inputs to bring.
 
+- [Hitch prevention](hitch-prevention.md) — anticipate player actions and check whole-session frame spikes
 - [Quick Wins](quick-wins.md) — low-risk local improvements only
 - [Measured](measured.md) — experiment plans for changes with uncertain costs
 - [Structural](structural.md) — architecture proposals for measured bottlenecks

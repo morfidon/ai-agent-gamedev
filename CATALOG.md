@@ -90,6 +90,25 @@
 - [Engine Already Does It](agents/18-performance-review/engine-already-does-it.md) — Does this engine version already optimize the work for us?
 - [Performance Optimization Reviewer](agents/18-performance-review/performance-optimization-reviewer.md) — Which suggestions are worth trying in this project?
 
+## Hitch prevention
+
+- [Hitch Root Cause](agents/19-hitch-prevention/hitch-root-cause.md) — Why does the game freeze for a moment even when average FPS is high?
+- [First Use Hitch](agents/19-hitch-prevention/first-use-hitch.md) — Why does the first explosion stutter while the next ten are smooth?
+- [Predictive Preloading](agents/19-hitch-prevention/predictive-preloading.md) — What can we prepare before the player actually needs it?
+- [UI Intent Preloading](agents/19-hitch-prevention/ui-intent-preloading.md) — Could hovering over Send or focusing it with a controller make the click smoother?
+- [Predictive Movement](agents/19-hitch-prevention/predictive-movement.md) — Could we load terrain ahead of a train instead of waiting for it to arrive?
+- [Background Work Opportunity](agents/19-hitch-prevention/background-work-opportunity.md) — Which part of opening a panel could run on another thread?
+- [Async Blocking Detection](agents/19-hitch-prevention/async-blocking-detection.md) — Why does an asynchronous load still block the main thread?
+- [Request Deduplication](agents/19-hitch-prevention/request-deduplication.md) — Are two players loading the same asset twice?
+- [Loading Priority](agents/19-hitch-prevention/loading-priority.md) — Can a background preview delay something the player needs right now?
+- [Speculative Work Cancellation](agents/19-hitch-prevention/speculative-work-cancellation.md) — What happens if I change my mind before the preview finishes?
+- [Temporary Cache and TTL](agents/19-hitch-prevention/temporary-cache-and-ttl.md) — How long should the game keep a preview in RAM after I move away?
+- [Resource Lifetime](agents/19-hitch-prevention/resource-lifetime.md) — Does freeing old assets cause the next hitch?
+- [Idle Time Utilization](agents/19-hitch-prevention/idle-time-utilization.md) — Can we prepare the next action during quieter frames?
+- [Frame Spreading](agents/19-hitch-prevention/frame-spreading.md) — Can we split a large upload or build across frames without visible pop-in?
+- [Shader and Pipeline Warmup](agents/19-hitch-prevention/shader-and-pipeline-warmup.md) — Does the first draw still hitch after the mesh is in RAM?
+- [Predictive Loading Reviewer](agents/19-hitch-prevention/predictive-loading-reviewer.md) — Did we remove the hitch or just move it to hover, startup or cleanup?
+
 ## Performance
 
 - [Simulation Scaling](agents/11-performance/simulation-scaling.md) — Which work grows fastest as the world expands?

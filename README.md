@@ -1,8 +1,8 @@
 ![AI Agent GameDev — Read-only game review toolkit](docs/assets/banner.svg)
 
 <p align="center">
-  <a href="#individual-agents"><strong>138 agents</strong></a> &nbsp; · &nbsp;
-  <a href="#choose-a-workflow"><strong>22 workflows</strong></a> &nbsp; · &nbsp;
+  <a href="#individual-agents"><strong>154 agents</strong></a> &nbsp; · &nbsp;
+  <a href="#choose-a-workflow"><strong>23 workflows</strong></a> &nbsp; · &nbsp;
   <a href="#player-profiles"><strong>10 player profiles</strong></a> &nbsp; · &nbsp;
   <a href="#assemble-a-brief-locally">CLI setup</a> &nbsp; · &nbsp;
   <a href="#try-it-without-a-game">Examples</a>
@@ -20,6 +20,7 @@ Pick a question below. Open the linked file and give it to your coding assistant
 | :--- | :--- |
 | **My game** | [Which features are actually playable?](workflows/reality.md) · [How many machines do I need to produce 60 items a minute?](workflows/knowledge.md) |
 | **AI and code** | [Did AI implement everything I asked for?](workflows/implementation.md) · [Why does this bug keep coming back?](workflows/history.md) |
+| **Hitches** | [Can we start loading when I hover over a button so the click feels instant?](workflows/hitch-prevention.md) |
 | **Small wins** | [Which low-risk changes would actually help my game?](workflows/quick-wins.md) |
 | **Bigger changes** | [What should I benchmark?](workflows/measured.md) · [Do I need to rethink the architecture?](workflows/structural.md) |
 | **Performance** | [What's holding back my FPS?](workflows/hardware.md) · [Would using more RAM or VRAM reduce stuttering?](workflows/memory.md) · [What happens at 165 Hz or on Steam Deck?](workflows/platforms.md) |
@@ -66,7 +67,7 @@ Search with **Ctrl+F** or **⌘F** for a word like `inventory`, `HUD` or `FPS`. 
 | :--- | :--- |
 | <img src="docs/assets/design.svg" alt="" width="24" height="24" align="middle"> **Game design** | [Gameplay completeness](#gameplay-completeness) · [Game feel](#game-feel) · [Progression](#progression) · [Economy](#economy) · [Exploration](#exploration) · [Design](#design) · [Spare tokens](#spare-tokens) |
 | <img src="docs/assets/player.svg" alt="" width="24" height="24" align="middle"> **Player experience** | [Interface](#interface) · [Quality of life](#quality-of-life) · [Co-op](#co-op) · [Animation](#animation) · [Visuals](#visuals) · [Audio playback](#audio-playback) · [Sound design](#sound-design) |
-| <img src="docs/assets/engineering.svg" alt="" width="24" height="24" align="middle"> **Engineering** | [Godot quick wins](#godot-quick-wins) · [Unnecessary work](#unnecessary-work) · [Performance review](#performance-review) · [Performance](#performance) · [Behavior-preserving optimization](#behavior-preserving-optimization) · [Memory and residency](#memory-and-residency) · [Hardware](#hardware) · [Release QA](#release-qa) · [Implementation](#implementation) · [Commit history](#commit-history) |
+| <img src="docs/assets/engineering.svg" alt="" width="24" height="24" align="middle"> **Engineering** | [Hitch prevention](#hitch-prevention) · [Godot quick wins](#godot-quick-wins) · [Unnecessary work](#unnecessary-work) · [Performance review](#performance-review) · [Performance](#performance) · [Behavior-preserving optimization](#behavior-preserving-optimization) · [Memory and residency](#memory-and-residency) · [Hardware](#hardware) · [Release QA](#release-qa) · [Implementation](#implementation) · [Commit history](#commit-history) |
 | <img src="docs/assets/research.svg" alt="" width="24" height="24" align="middle"> **Research and publishing** | [Game knowledge](#game-knowledge) · [Historical research](#historical-research) · [Competitors](#competitors) · [Steam and content](#steam-and-content) |
 
 ### Game design
@@ -197,6 +198,29 @@ Search with **Ctrl+F** or **⌘F** for a word like `inventory`, `HUD` or `FPS`. 
 ### Engineering
 
 [↑ All areas](#individual-agents)
+
+#### Hitch prevention
+
+**What if the player changes their mind?** Try the [Send button exercise](examples/hitch-prevention.md) to check early clicks, abandoned work and cleanup spikes.
+
+| Your question | Agent |
+| :--- | :--- |
+| Why does the game freeze for a moment even when average FPS is high? | **[Hitch Root Cause](agents/19-hitch-prevention/hitch-root-cause.md)** |
+| Why does the first explosion stutter while the next ten are smooth? | **[First Use Hitch](agents/19-hitch-prevention/first-use-hitch.md)** |
+| What can we prepare before the player actually needs it? | **[Predictive Preloading](agents/19-hitch-prevention/predictive-preloading.md)** |
+| Could hovering over Send or focusing it with a controller make the click smoother? | **[UI Intent Preloading](agents/19-hitch-prevention/ui-intent-preloading.md)** |
+| Could we load terrain ahead of a train instead of waiting for it to arrive? | **[Predictive Movement](agents/19-hitch-prevention/predictive-movement.md)** |
+| Which part of opening a panel could run on another thread? | **[Background Work Opportunity](agents/19-hitch-prevention/background-work-opportunity.md)** |
+| Why does an asynchronous load still block the main thread? | **[Async Blocking Detection](agents/19-hitch-prevention/async-blocking-detection.md)** |
+| Are two players loading the same asset twice? | **[Request Deduplication](agents/19-hitch-prevention/request-deduplication.md)** |
+| Can a background preview delay something the player needs right now? | **[Loading Priority](agents/19-hitch-prevention/loading-priority.md)** |
+| What happens if I change my mind before the preview finishes? | **[Speculative Work Cancellation](agents/19-hitch-prevention/speculative-work-cancellation.md)** |
+| How long should the game keep a preview in RAM after I move away? | **[Temporary Cache and TTL](agents/19-hitch-prevention/temporary-cache-and-ttl.md)** |
+| Does freeing old assets cause the next hitch? | **[Resource Lifetime](agents/19-hitch-prevention/resource-lifetime.md)** |
+| Can we prepare the next action during quieter frames? | **[Idle Time Utilization](agents/19-hitch-prevention/idle-time-utilization.md)** |
+| Can we split a large upload or build across frames without visible pop-in? | **[Frame Spreading](agents/19-hitch-prevention/frame-spreading.md)** |
+| Does the first draw still hitch after the mesh is in RAM? | **[Shader and Pipeline Warmup](agents/19-hitch-prevention/shader-and-pipeline-warmup.md)** |
+| Did we remove the hitch or just move it to hover, startup or cleanup? | **[Predictive Loading Reviewer](agents/19-hitch-prevention/predictive-loading-reviewer.md)** |
 
 #### Godot quick wins
 

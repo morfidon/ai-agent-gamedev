@@ -110,7 +110,7 @@ def compose(route, persona=None, mode="standard"):
     if "tier" in spec:
         parts.insert(0, f"Report only this performance tier: {spec['tier']}.")
     parts.extend(gate_for(steps))
-    if route in {"measured", "structural", "memory", "platforms", "hardware", "art"}:
+    if route in {"hitch-prevention", "measured", "structural", "memory", "platforms", "hardware", "art"}:
         parts.append(read("workflows/optimization.md"))
     if route in {"exploration", "competitors", "art"}:
         parts.append(read("workflows/research.md"))
@@ -119,7 +119,7 @@ def compose(route, persona=None, mode="standard"):
     for path in steps:
         body = read(path) if path.startswith("personas/") else specialist(path)
         # Keep the actual rejection control, omit duplicated example blocks.
-        if route == "quick-wins" and not path.startswith("personas/"):
+        if route in {"quick-wins", "hitch-prevention"} and not path.startswith("personas/"):
             body = compact_check(body)
         elif spec.get("tier") and GATE_START in read(path):
             body = body.split("## Worked example")[0].strip()

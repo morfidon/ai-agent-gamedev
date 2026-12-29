@@ -257,5 +257,26 @@
       "agents/18-performance-review/performance-optimization-reviewer.md"
     ],
     "tier": "Structural"
+  },
+  "hitch-prevention": {
+    "title": "Can we prepare the next action before the player needs it?",
+    "steps": [
+      "agents/19-hitch-prevention/hitch-root-cause.md",
+      "agents/19-hitch-prevention/first-use-hitch.md",
+      "agents/19-hitch-prevention/predictive-preloading.md",
+      "agents/19-hitch-prevention/ui-intent-preloading.md",
+      "agents/19-hitch-prevention/predictive-movement.md",
+      "agents/19-hitch-prevention/background-work-opportunity.md",
+      "agents/19-hitch-prevention/async-blocking-detection.md",
+      "agents/19-hitch-prevention/request-deduplication.md",
+      "agents/19-hitch-prevention/loading-priority.md",
+      "agents/19-hitch-prevention/speculative-work-cancellation.md",
+      "agents/19-hitch-prevention/temporary-cache-and-ttl.md",
+      "agents/19-hitch-prevention/resource-lifetime.md",
+      "agents/19-hitch-prevention/idle-time-utilization.md",
+      "agents/19-hitch-prevention/frame-spreading.md",
+      "agents/19-hitch-prevention/shader-and-pipeline-warmup.md",
+      "agents/19-hitch-prevention/predictive-loading-reviewer.md"
+    ]
   }
 }

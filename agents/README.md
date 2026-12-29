@@ -2,6 +2,7 @@
 
 [Full catalog](../CATALOG.md) · [Task workflows](../workflows/README.md)
 
+- [Hitch prevention](../agents/19-hitch-prevention/)
 - [Gameplay completeness](../agents/01-gameplay-completeness/)
 - [Game feel](../agents/02-game-feel/)
 - [Animation](../agents/03-animation/)
